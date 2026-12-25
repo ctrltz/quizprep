@@ -91,7 +91,7 @@ export function buildAnnotations(catalogue: Catalogue, termsFile: unknown, expla
   };
 }
 
-/** Splits text at every exact occurrence of the given terms, left to right; the longest wins where several start at the same place. */
+/** Splits text into plain parts and non-overlapping term matches, scanning left to right; the longest wins where several start at the same place. */
 export function splitByTerms(text: string, terms: TermInQuestion[]): Segment[] {
   const longestFirst = [...terms].sort((a, b) => b.text.length - a.text.length);
   const segments: Segment[] = [];
