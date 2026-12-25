@@ -457,6 +457,19 @@ export function examResultScreen({ study }: Context, index: number): Screen {
 
 export function settingsScreen({ study, navigate }: Context): Screen {
   const message = h("p", { class: "muted", role: "status" });
+  const stateSelect = h(
+    "select",
+    {
+      onchange: (event: Event) => {
+        study.setHomeState((event.target as HTMLSelectElement).value as StateCode);
+        message.textContent = "Bundesland geändert.";
+        message.className = "muted";
+      },
+    },
+    (Object.entries(STATES) as [StateCode, string][]).map(([code, name]) =>
+      h("option", { value: code, selected: code === study.homeState }, name),
+    ),
+  );
   const fileInput = h("input", {
     type: "file",
     accept: "application/json,.json",
@@ -465,6 +478,7 @@ export function settingsScreen({ study, navigate }: Context): Screen {
       const file = (event.target as HTMLInputElement).files?.[0];
       if (!file) return;
       const result = study.importProgress(await file.text());
+      if (result.ok) stateSelect.value = study.homeState; // the import may bring another Bundesland
       message.textContent = result.ok ? "Fortschritt importiert." : result.error;
       message.className = result.ok ? "feedback right" : "feedback wrong";
     },
@@ -494,24 +508,7 @@ export function settingsScreen({ study, navigate }: Context): Screen {
       h(
         "section",
         { class: "card stack" },
-        h(
-          "label",
-          {},
-          h("span", {}, "Bundesland"),
-          h(
-            "select",
-            {
-              onchange: (event: Event) => {
-                study.setHomeState((event.target as HTMLSelectElement).value as StateCode);
-                message.textContent = "Bundesland geändert.";
-                message.className = "muted";
-              },
-            },
-            (Object.entries(STATES) as [StateCode, string][]).map(([code, name]) =>
-              h("option", { value: code, selected: code === study.homeState }, name),
-            ),
-          ),
-        ),
+        h("label", {}, h("span", {}, "Bundesland"), stateSelect),
       ),
       h(
         "section",

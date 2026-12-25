@@ -43,20 +43,28 @@ CATEGORIES_DE = {
 }
 
 # Questions whose PDF wording differs from the dataset's, so they can't be matched by content.
-# Correct options were checked by hand against the PDF text; letters refer to the PDF's option order.
+# The correct option text was checked by hand against the PDF; the build finds its letter in the
+# current PDF order and fails if that text is gone (e.g. a new edition rewords the question).
 OVERRIDES: dict[str, tuple[str, str]] = {
-    # number: (correct letter, dataset category)
-    "5": ("c", "Democracy & Politics"),  # "Die Wählerin/der Wähler darf … weder beeinflusst …"
-    "14": ("b", "Rights & Freedoms"),  # "meine Meinung im Internet äußern kann."
-    "108": ("b", "Elections"),  # "… Bürgerin/Bürger … mindestens 18 Jahre alt …"
-    "199": ("b", "History & Geography"),  # "das Ministerium für Staatssicherheit."
-    "220": ("d", "History & Geography"),  # "an die Opfer des Nationalsozialismus (…Auschwitz)"
-    "249": ("b", "Rights & Freedoms"),  # "die Eltern"
-    "279": ("c", "Law & Governance"),  # "Regeln, an die sich alle Bewohnerinnen und Bewohner halten müssen."
-    "BE-9": ("d", "Law & Governance"),  # "Regierende Bürgermeisterin/Regierender Bürgermeister"
-    "HB-9": ("c", "Law & Governance"),  # "Präsidentin/Präsident des Senates"
-    "MV-9": ("d", "Law & Governance"),  # "Ministerpräsidentin/Ministerpräsident"
-    "MV-10": ("b", "Law & Governance"),  # "Außenministerin/Außenminister"
+    # number: (correct option text, dataset category)
+    "5": (
+        "Die Wählerin/der Wähler darf bei der Wahl weder beeinflusst noch zu einer bestimmten "
+        "Stimmabgabe gezwungen werden und keine Nachteile durch die Wahl haben.",
+        "Democracy & Politics",
+    ),
+    "14": ("meine Meinung im Internet äußern kann.", "Rights & Freedoms"),
+    "108": ("Bürgerin/Bürger der Bundesrepublik Deutschland ist und mindestens 18 Jahre alt ist.", "Elections"),
+    "199": ("das Ministerium für Staatssicherheit.", "History & Geography"),
+    "220": (
+        "an die Opfer des Nationalsozialismus (Tag der Befreiung des Vernichtungslagers Auschwitz)",
+        "History & Geography",
+    ),
+    "249": ("die Eltern", "Rights & Freedoms"),
+    "279": ("Regeln, an die sich alle Bewohnerinnen und Bewohner halten müssen.", "Law & Governance"),
+    "BE-9": ("Regierende Bürgermeisterin/Regierender Bürgermeister", "Law & Governance"),
+    "HB-9": ("Präsidentin/Präsident des Senates", "Law & Governance"),
+    "MV-9": ("Ministerpräsidentin/Ministerpräsident", "Law & Governance"),
+    "MV-10": ("Außenministerin/Außenminister", "Law & Governance"),
 }
 
 PROMPT_IMAGE_WIDTH = 900
@@ -91,7 +99,11 @@ def _match_answers(raw: list[pdf.RawQuestion], data: list[ds.DatasetQuestion]) -
         if question.number in OVERRIDES:
             if matches:
                 errors.append(f"{question.number}: override is stale, the dataset now matches by content")
-            answers[question.number] = OVERRIDES[question.number]
+            correct_text, category = OVERRIDES[question.number]
+            if question.options.count(correct_text) != 1:
+                errors.append(f"{question.number}: overridden answer {correct_text!r} is not an option in the PDF")
+                continue
+            answers[question.number] = (LETTERS[question.options.index(correct_text)], category)
             continue
         if len(matches) != 1:
             errors.append(f"{question.number}: {len(matches)} dataset matches for {question.prompt!r}")

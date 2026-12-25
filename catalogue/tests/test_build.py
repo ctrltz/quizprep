@@ -155,3 +155,9 @@ def test_unmatched_question_fails_the_build(inputs, tmp_path):
     with pytest.raises(build.BuildError, match="SN-7"):
         build.build(pdf_path, broken, tmp_path / "site")
     assert not (tmp_path / "site/src/data/catalogue.json").exists()
+
+
+def test_override_whose_answer_is_no_longer_an_option_fails_the_build(inputs, tmp_path, monkeypatch):
+    monkeypatch.setitem(build.OVERRIDES, "14", ("eine Antwort, die es nicht gibt", "Rights & Freedoms"))
+    with pytest.raises(build.BuildError, match="14: overridden answer"):
+        build.build(*inputs, tmp_path / "site")

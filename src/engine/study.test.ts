@@ -279,6 +279,14 @@ describe("mock exam", () => {
     expect(late.mockExamResults()[0]).toMatchObject({ timedOut: true, score: 1 });
   });
 
+  it("finishes an exam that ran out while away before showing progress anywhere", () => {
+    const { study, clock } = setup();
+    const { questions } = study.startMockExam();
+    study.answerMockExam(questions[0], RIGHT);
+    clock.now += MOCK_EXAM_DURATION_MS;
+    expect(study.overview()).toMatchObject({ seen: 1, recentResults: [{ timedOut: true, score: 1 }] });
+  });
+
   it("allows only one mock exam at a time and keeps past results newest first", () => {
     const { study, clock } = setup();
     study.startMockExam();
@@ -344,6 +352,25 @@ describe("export, import and reset", () => {
     ["unknown state", JSON.stringify({ ...emptyProgress(), homeState: "XX" })],
     ["unknown question", JSON.stringify({ ...emptyProgress(), starred: ["999"] })],
     ["bad record", JSON.stringify({ ...emptyProgress(), records: { "1": { correct: -1, wrong: 0, last: "right" } } })],
+    ["inherited key as state", JSON.stringify({ ...emptyProgress(), homeState: "constructor" })],
+    ["empty running exam", JSON.stringify({ ...emptyProgress(), mockExam: { questions: [], answers: {}, startedAt: 0 } })],
+    [
+      "unrenderable result date",
+      JSON.stringify({
+        ...emptyProgress(),
+        mockExamResults: [
+          {
+            questions: Array.from({ length: 33 }, (_, i) => String(i + 1)),
+            answers: {},
+            startedAt: 0,
+            finishedAt: 1e300,
+            score: 0,
+            passed: false,
+            timedOut: false,
+          },
+        ],
+      }),
+    ],
   ])("rejects an invalid file (%s) and leaves progress unchanged", (_, text) => {
     const { study } = setup();
     study.answer("1", RIGHT);

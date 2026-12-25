@@ -125,7 +125,7 @@ export class Study {
   }
 
   setHomeState(state: StateCode): void {
-    if (!(state in STATES)) throw new Error(`unknown state ${state}`);
+    if (!Object.hasOwn(STATES, state)) throw new Error(`unknown state ${state}`);
     this.state.homeState = state;
     this.changed();
   }
@@ -161,6 +161,7 @@ export class Study {
   }
 
   learnedStatus(number: string): LearnedStatus {
+    this.expireMockExam();
     const record = this.state.records[number];
     const correct = record?.correct ?? 0;
     const required = BASE_CORRECT_ANSWERS + (record?.wrong ?? 0);
@@ -178,6 +179,7 @@ export class Study {
   // --- practice ---
 
   nextPracticeQuestion(options: PracticeOptions = {}): PracticePick {
+    this.expireMockExam();
     let pool = this.studySet();
     if (options.kind) pool = pool.filter((q) => q.kind === options.kind);
     if (options.category) pool = pool.filter((q) => q.category === options.category);
@@ -330,12 +332,14 @@ export class Study {
 
   /** Past mock exam results, newest first. */
   mockExamResults(): MockExamResult[] {
+    this.expireMockExam();
     return structuredClone(this.state.mockExamResults);
   }
 
   // --- browse and overview ---
 
   grid(): { number: string; status: GridStatus; starred: boolean }[] {
+    this.expireMockExam();
     return this.studySet().map((q) => ({
       number: q.number,
       status: this.state.records[q.number]?.last ?? "unseen",
@@ -344,6 +348,7 @@ export class Study {
   }
 
   overview(recent = 5): Overview {
+    this.expireMockExam();
     const set = this.studySet();
     return {
       total: set.length,
@@ -386,12 +391,14 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 const isCount = (value: unknown) => Number.isInteger(value) && (value as number) >= 0;
 const isLetter = (value: unknown) => LETTERS.includes(value as Letter);
+/** A timestamp the UI can format (Intl throws on out-of-range dates). */
+const isTime = (value: unknown) => typeof value === "number" && !Number.isNaN(new Date(value).getTime());
 
 /** Returns a description of the first problem, or null if the value is valid progress. */
 export function validateProgress(value: unknown, questions: Map<string, Question>): string | null {
   if (!isObject(value)) return "kein Objekt";
   if (value.version !== 1) return `unbekannte Version ${String(value.version)}`;
-  if (typeof value.homeState !== "string" || !(value.homeState in STATES)) return "ungültiges Bundesland";
+  if (typeof value.homeState !== "string" || !Object.hasOwn(STATES, value.homeState)) return "ungültiges Bundesland";
   if (!isObject(value.records)) return "ungültige Antworten";
   for (const [number, record] of Object.entries(value.records)) {
     if (!questions.has(number)) return `unbekannte Frage ${number}`;
@@ -404,16 +411,18 @@ export function validateProgress(value: unknown, questions: Map<string, Question
   const validExam = (exam: unknown) =>
     isObject(exam) &&
     Array.isArray(exam.questions) &&
+    exam.questions.length === MOCK_EXAM_GENERAL + MOCK_EXAM_STATE &&
+    new Set(exam.questions).size === exam.questions.length &&
     exam.questions.every((n) => questions.has(n as string)) &&
     isObject(exam.answers) &&
     Object.entries(exam.answers).every(([n, l]) => (exam.questions as string[]).includes(n) && isLetter(l)) &&
-    typeof exam.startedAt === "number";
+    isTime(exam.startedAt);
   if (value.mockExam !== null && !validExam(value.mockExam)) return "ungültige laufende Prüfung";
   if (!Array.isArray(value.mockExamResults)) return "ungültige Prüfungsergebnisse";
   for (const result of value.mockExamResults) {
     if (
       !validExam(result) ||
-      typeof result.finishedAt !== "number" ||
+      !isTime(result.finishedAt) ||
       !isCount(result.score) ||
       typeof result.passed !== "boolean" ||
       typeof result.timedOut !== "boolean"
