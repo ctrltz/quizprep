@@ -1,6 +1,8 @@
+import type { Annotations } from "../engine/annotations";
 import { MOCK_EXAM_GENERAL, MOCK_EXAM_STATE, PASS_MARK, type PracticeOptions, type Study } from "../engine/study";
 import { type Letter, type MockExamResult, STATES, type StateCode } from "../engine/types";
 import { fill, h, link } from "./dom";
+import { explanationCard } from "./annotations";
 import { answerableQuestion, questionBody, questionLabel, starButton } from "./question";
 
 export interface Screen {
@@ -12,6 +14,7 @@ export interface Screen {
 
 export interface Context {
   study: Study;
+  annotations: Annotations;
   navigate: (hash: string) => void;
 }
 
@@ -105,7 +108,7 @@ function savePracticeSettings(options: PracticeOptions): void {
 }
 
 export function practiceScreen(ctx: Context, { starredOnly = false } = {}): Screen {
-  const { study } = ctx;
+  const { study, annotations } = ctx;
   const settings: PracticeOptions = starredOnly ? {} : loadPracticeSettings();
   let includeLearned = false;
   let previous: string | undefined;
@@ -157,7 +160,12 @@ export function practiceScreen(ctx: Context, { starredOnly = false } = {}): Scre
     }
     previous = pick.number;
     fill(area, 
-      answerableQuestion(study, study.question(pick.number), { record: !includeLearned || starredOnly, onNext: next }),
+      answerableQuestion(study, study.question(pick.number), {
+        record: !includeLearned || starredOnly,
+        onNext: next,
+        terms: annotations.terms(pick.number),
+        explanation: annotations.explanation(pick.number),
+      }),
       includeLearned && !starredOnly ? h("p", { class: "muted small" }, "Freies Üben: Antworten werden nicht gezählt.") : null,
     );
   }
@@ -268,7 +276,7 @@ export function browseScreen({ study }: Context): Screen {
 }
 
 export function singleQuestionScreen(ctx: Context, number: string): Screen {
-  const { study } = ctx;
+  const { study, annotations } = ctx;
   const set = study.studySet();
   const index = set.findIndex((q) => q.number === number);
   if (index < 0) return notFound();
@@ -278,7 +286,7 @@ export function singleQuestionScreen(ctx: Context, number: string): Screen {
     content: h(
       "div",
       { class: "stack" },
-      answerableQuestion(study, set[index], {}),
+      answerableQuestion(study, set[index], { terms: annotations.terms(number), explanation: annotations.explanation(number) }),
       h(
         "nav",
         { class: "row" },
@@ -411,7 +419,7 @@ export function examScreen(ctx: Context, position: number): Screen {
   };
 }
 
-export function examResultScreen({ study }: Context, startedAt: number): Screen {
+export function examResultScreen({ study, annotations }: Context, startedAt: number): Screen {
   const result = study.mockExamResults().find((r) => r.startedAt === startedAt);
   if (!result) return notFound();
   return {
@@ -448,7 +456,8 @@ export function examResultScreen({ study }: Context, startedAt: number): Screen 
             ),
             starButton(study, number),
           ),
-          questionBody({ question, chosen, reveal: true }),
+          questionBody({ question, chosen, reveal: true, terms: annotations.terms(number) }),
+          explanationCard(annotations.explanation(number)),
         );
       }),
       link("#/", "Zur Startseite"),

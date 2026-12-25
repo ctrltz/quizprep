@@ -1,0 +1,8 @@
+# Terms: words or phrases in a question that a non-native speaker may not understand.
+# Each term is written in its base form, with one definition shared by every question that uses it.
+# Definitions can be in any language and use **bold**, *italics* and [links](https://…).
+# Questions name the terms they use in explanations.yaml. Terms no question uses yet are fine.
+#
+# Rechtsstaat: |
+#   Государство, в котором все — включая само государство — подчиняются законам.
+# Gesetz: Eine Regel, die das Parlament beschlossen hat.

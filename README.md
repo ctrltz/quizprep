@@ -18,6 +18,7 @@ Pushes to `main` deploy to GitHub Pages via `.github/workflows/deploy.yml`. In t
 - `src/engine/` is the study engine. It holds every rule: study set, learned rule, practice order, stars, mock exams, overview and export/import/reset.
 - `src/ui/` holds the screens, which are thin views over the engine.
 - `src/data/catalogue.json` and `public/images/` are generated. Don't edit them by hand.
+- `src/content/` holds hand-written explanations and terms (YAML). The format is described at the top of each file. `npm test` checks them against the catalogue.
 
 ## Catalogue build
 

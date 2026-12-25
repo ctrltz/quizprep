@@ -1,5 +1,8 @@
 import { registerSW } from "virtual:pwa-register";
+import explanations from "./content/explanations.yaml";
+import terms from "./content/terms.yaml";
 import catalogueData from "./data/catalogue.json";
+import { buildAnnotations } from "./engine/annotations";
 import { loadProgress, saveProgress } from "./engine/storage";
 import { Study } from "./engine/study";
 import type { Catalogue } from "./engine/types";
@@ -28,6 +31,7 @@ function browserStorage(): Storage | null {
   }
 }
 
+const annotations = buildAnnotations(catalogue, terms, explanations);
 const storage = browserStorage();
 const study = new Study(catalogue, loadProgress(storage, catalogue), { random: Math.random, now: Date.now });
 study.subscribe(() => saveProgress(storage, study.progress));
@@ -37,7 +41,7 @@ const navigate = (hash: string) => {
   if (location.hash === hash) render();
   else location.hash = hash;
 };
-const ctx: Context = { study, navigate };
+const ctx: Context = { study, annotations, navigate };
 
 function route(hash: string): Screen {
   const [path] = hash.replace(/^#/, "").split("?");
