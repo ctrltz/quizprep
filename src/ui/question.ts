@@ -1,5 +1,7 @@
+import type { TermInQuestion } from "../engine/annotations";
 import type { Study } from "../engine/study";
 import { LETTERS, type Letter, type Question } from "../engine/types";
+import { explanationCard, withTerms } from "./annotations";
 import { asset, fill, h } from "./dom";
 
 export function questionLabel(question: Question): string {
@@ -29,10 +31,12 @@ interface OptionsConfig {
   /** Show which option is correct (after answering, or in a review). */
   reveal: boolean;
   onChoose?: (letter: Letter) => void;
+  /** Terms to mark in the prompt and options (none during a mock exam). */
+  terms?: TermInQuestion[];
 }
 
 /** The prompt, its image and the four options. */
-export function questionBody({ question, chosen, reveal, onChoose }: OptionsConfig): HTMLElement {
+export function questionBody({ question, chosen, reveal, onChoose, terms = [] }: OptionsConfig): HTMLElement {
   const pictures = question.options.some((o) => o.image);
   const options = h(
     "div",
@@ -48,19 +52,23 @@ export function questionBody({ question, chosen, reveal, onChoose }: OptionsConf
         {
           type: "button",
           class: classes.join(" "),
-          disabled: !onChoose,
+          // aria-disabled rather than disabled: a disabled button swallows taps on the terms inside it
+          "aria-disabled": onChoose ? undefined : "true",
+          tabindex: onChoose ? undefined : -1,
           "aria-pressed": chosen === letter ? "true" : "false",
+          // the terms inside are buttons of their own, which would otherwise leave the option unnamed
+          "aria-label": option.text,
           onclick: onChoose ? () => onChoose(letter) : undefined,
         },
         option.image ? h("img", { src: asset(option.image), alt: option.text, loading: "lazy" }) : null,
-        h("span", { class: "option-text" }, option.text),
+        h("span", { class: "option-text" }, withTerms(option.text, terms)),
       );
     }),
   );
   return h(
     "div",
     { class: "question-body" },
-    h("p", { class: "prompt" }, question.prompt),
+    h("p", { class: "prompt" }, withTerms(question.prompt, terms)),
     question.image
       ? h(
           "figure",
@@ -80,7 +88,13 @@ export function questionBody({ question, chosen, reveal, onChoose }: OptionsConf
 export function answerableQuestion(
   study: Study,
   question: Question,
-  { record = true, onNext }: { record?: boolean; onNext?: () => void },
+  { record = true, onNext, terms, explanation }: {
+    record?: boolean;
+    onNext?: () => void;
+    terms?: TermInQuestion[];
+    /** Shown once the question is answered. */
+    explanation?: string;
+  },
 ): HTMLElement {
   const root = h("section", { class: "card" });
   const render = (chosen?: Letter) => {
@@ -98,6 +112,7 @@ export function answerableQuestion(
         question,
         chosen,
         reveal: answered,
+        terms,
         onChoose: answered
           ? undefined
           : (letter) => {
@@ -115,6 +130,7 @@ export function answerableQuestion(
               { class: "muted" },
               status.learned ? "Gelernt ✓" : `${status.correct} von ${status.required} richtigen Antworten bis „gelernt“`,
             ),
+            explanationCard(explanation),
             onNext ? h("button", { type: "button", class: "button primary", onclick: onNext }, "Weiter") : null,
           )
         : null,

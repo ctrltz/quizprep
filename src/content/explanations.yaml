@@ -1,0 +1,13 @@
+# Explanations and terms, by BAMF question number ("1"–"300", "SN-1" …).
+# Both are optional. The tests fail on unknown question numbers, on term text that
+# is not in the question's prompt or options, and on terms missing from terms.yaml.
+#
+# "3":
+#   explanation: |
+#     In einem **Rechtsstaat** gelten die Gesetze für alle, auch für den Staat.
+#   terms:
+#     # text exactly as it appears in the question (case-sensitive): term in terms.yaml
+#     Rechtsstaat: Rechtsstaat
+#     Gesetze: Gesetz
+# "SN-1":
+#   terms: [Landtag]   # a list is shorthand when the text is already the base form

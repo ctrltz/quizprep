@@ -18,6 +18,14 @@ _Avoid_: Item, card, task
 One of the four possible answers to a question, labelled a–d.
 _Avoid_: Answer (ambiguous with the user's chosen option), choice
 
+**Explanation**:
+Free text attached to one question that explains its correct option; written by hand, in any language, and only some questions have one.
+_Avoid_: Context, note, hint, comment
+
+**Term**:
+A word or phrase in a question's prompt or options that a non-native speaker may not understand, with one definition shared by every question that uses it; each question names its own terms explicitly, in the form they take in that question.
+_Avoid_: Vocabulary, word, gloss, Begriff
+
 **Question number**:
 A question's identifier exactly as numbered in the official BAMF catalogue: `1`–`300` for general questions, `<state code>-<1–10>` (e.g. `SN-3`) for state questions.
 _Avoid_: ID, index
