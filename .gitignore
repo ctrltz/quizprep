@@ -1,0 +1,20 @@
+# Node
+node_modules/
+dist/
+dev-dist/
+*.log
+
+# Python (catalogue build)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+catalogue/sources/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Agents
+.scratch/

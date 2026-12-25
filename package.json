@@ -1,0 +1,20 @@
+{
+  "name": "quizprep",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Personal practice site for the Leben in Deutschland test",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vite": "8.4.2",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2"
+  }
+}
