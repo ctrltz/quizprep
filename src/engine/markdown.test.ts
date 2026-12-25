@@ -23,6 +23,15 @@ describe("parseMarkdown", () => {
     ]);
   });
 
+  it("keeps balanced parentheses in link targets", () => {
+    expect(parseMarkdown("[Bundesrat](https://de.wikipedia.org/wiki/Bundesrat_(Deutschland)).")).toEqual([
+      [
+        { type: "link", text: "Bundesrat", href: "https://de.wikipedia.org/wiki/Bundesrat_(Deutschland)" },
+        { type: "text", text: "." },
+      ],
+    ]);
+  });
+
   it("handles Cyrillic text", () => {
     expect(parseMarkdown("**Правовое** государство")).toEqual([
       [

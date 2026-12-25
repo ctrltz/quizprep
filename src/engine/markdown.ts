@@ -10,7 +10,7 @@ export type Inline =
 
 export type Paragraph = Inline[];
 
-const INLINE = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+const INLINE = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g;
 
 function parseInline(text: string): Inline[] {
   const result: Inline[] = [];

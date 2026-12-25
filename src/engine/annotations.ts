@@ -65,7 +65,7 @@ export function buildAnnotations(catalogue: Catalogue, termsFile: unknown, expla
       : isRecord(entry.terms)
         ? Object.entries(entry.terms)
         : [];
-    if (entry.terms !== undefined && entry.terms !== null && pairs.length === 0 && !Array.isArray(entry.terms)) {
+    if (entry.terms !== undefined && entry.terms !== null && !Array.isArray(entry.terms) && !isRecord(entry.terms)) {
       problem("terms must map text in the question to a term, or list terms");
     }
     const questionText = [question.prompt, ...question.options.map((o) => o.text)];
@@ -75,7 +75,8 @@ export function buildAnnotations(catalogue: Catalogue, termsFile: unknown, expla
         problem(`"${text}" must name a term`);
         continue;
       }
-      if (!questionText.some((t) => t.includes(text))) problem(`"${text}" does not appear in the prompt or options`);
+      if (!text) problem("term text must not be empty");
+      else if (!questionText.some((t) => t.includes(text))) problem(`"${text}" does not appear in the prompt or options`);
       const definition = definitions.get(term);
       if (definition === undefined) problem(`"${term}" is not defined in terms.yaml`);
       else found.push({ text, term, definition });
@@ -90,7 +91,7 @@ export function buildAnnotations(catalogue: Catalogue, termsFile: unknown, expla
   };
 }
 
-/** Splits text at every exact occurrence of the given terms; the longest wins where they overlap. */
+/** Splits text at every exact occurrence of the given terms, left to right; the longest wins where several start at the same place. */
 export function splitByTerms(text: string, terms: TermInQuestion[]): Segment[] {
   const longestFirst = [...terms].sort((a, b) => b.text.length - a.text.length);
   const segments: Segment[] = [];

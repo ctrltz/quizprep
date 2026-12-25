@@ -75,6 +75,9 @@ describe("annotations", () => {
     expect(() => buildAnnotations(catalogue, terms, { 3: { explanation: 42 } })).toThrow(/3.*explanation/);
     expect(() => buildAnnotations(catalogue, { Rechtsstaat: ["x"] }, null)).toThrow(/Rechtsstaat.*definition/);
     expect(() => buildAnnotations(catalogue, terms, ["3"])).toThrow(/explanations/);
+    expect(() => buildAnnotations(catalogue, terms, { 3: { terms: { "": "Gesetz" } } })).toThrow(/3.*must not be empty/);
+    expect(() => buildAnnotations(catalogue, terms, { 3: { terms: "Gesetz" } })).toThrow(/3.*terms must/);
+    expect(() => buildAnnotations(catalogue, terms, { 3: { terms: {} } })).not.toThrow();
   });
 
   it("reports every problem at once", () => {
@@ -103,7 +106,7 @@ describe("splitByTerms", () => {
     ]);
   });
 
-  it("prefers the longest match when terms overlap", () => {
+  it("prefers the longest match when terms start at the same place", () => {
     const bundestag = { text: "Bundestag", term: "Bundestag", definition: "d" };
     const wahl = { text: "Bundestagswahl", term: "Bundestagswahl", definition: "d" };
     expect(splitByTerms("Die Bundestagswahl wählt den Bundestag", [bundestag, wahl])).toEqual([

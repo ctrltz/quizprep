@@ -54,6 +54,7 @@ export function questionBody({ question, chosen, reveal, onChoose, terms = [] }:
           class: classes.join(" "),
           // aria-disabled rather than disabled: a disabled button swallows taps on the terms inside it
           "aria-disabled": onChoose ? undefined : "true",
+          tabindex: onChoose ? undefined : -1,
           "aria-pressed": chosen === letter ? "true" : "false",
           // the terms inside are buttons of their own, which would otherwise leave the option unnamed
           "aria-label": option.text,
