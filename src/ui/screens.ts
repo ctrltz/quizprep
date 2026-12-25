@@ -17,13 +17,16 @@ export interface Context {
 
 const dateFormat = new Intl.DateTimeFormat("de-DE", { dateStyle: "medium", timeStyle: "short" });
 
-function resultLine(result: MockExamResult, index: number): HTMLElement {
+/** Results are linked by start time, which stays stable when a newer result is added. */
+const resultHref = (startedAt: number) => `#/pruefung/ergebnis/${startedAt}`;
+
+function resultLine(result: MockExamResult): HTMLElement {
   return h(
     "li",
     {},
     h(
       "a",
-      { href: `#/pruefung/ergebnis/${index}` },
+      { href: resultHref(result.startedAt) },
       h("span", {}, dateFormat.format(result.finishedAt)),
       h(
         "span",
@@ -332,7 +335,7 @@ export function examScreen(ctx: Context, position: number): Screen {
   const finishIfOver = () => {
     const running = study.mockExam();
     if (!running) {
-      navigate("#/pruefung/ergebnis/0");
+      navigate(resultHref(exam.startedAt));
       return;
     }
     timer.textContent = formatTime(running.remainingMs);
@@ -385,8 +388,8 @@ export function examScreen(ctx: Context, position: number): Screen {
     const answered = Object.keys(study.mockExam()?.answers ?? {}).length;
     const open = count - answered;
     if (open > 0 && !confirm(`${open} Fragen sind noch unbeantwortet. Trotzdem abgeben?`)) return;
-    study.submitMockExam();
-    navigate("#/pruefung/ergebnis/0");
+    const result = study.submitMockExam();
+    navigate(resultHref(result.startedAt));
   };
 
   return {
@@ -408,8 +411,8 @@ export function examScreen(ctx: Context, position: number): Screen {
   };
 }
 
-export function examResultScreen({ study }: Context, index: number): Screen {
-  const result = study.mockExamResults()[index];
+export function examResultScreen({ study }: Context, startedAt: number): Screen {
+  const result = study.mockExamResults().find((r) => r.startedAt === startedAt);
   if (!result) return notFound();
   return {
     title: "Prüfungsergebnis",

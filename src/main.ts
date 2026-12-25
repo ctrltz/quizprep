@@ -54,7 +54,7 @@ function route(hash: string): Screen {
     case "frage":
       return parts[1] ? singleQuestionScreen(ctx, parts[1]) : notFound();
     case "pruefung":
-      if (parts[1] === "ergebnis") return examResultScreen(ctx, Number(parts[2] ?? 0));
+      if (parts[1] === "ergebnis") return examResultScreen(ctx, Number(parts[2]));
       return examScreen(ctx, Number(parts[1] ?? 1));
     case "einstellungen":
       return settingsScreen(ctx);

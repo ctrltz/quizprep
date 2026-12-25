@@ -287,6 +287,15 @@ describe("mock exam", () => {
     expect(study.overview()).toMatchObject({ seen: 1, recentResults: [{ timedOut: true, score: 1 }] });
   });
 
+  it("finishes an expired exam before recording a newer practice answer", () => {
+    const { study, clock } = setup();
+    const { questions } = study.startMockExam();
+    study.answerMockExam(questions[0], WRONG);
+    clock.now += MOCK_EXAM_DURATION_MS;
+    study.answer(questions[0], RIGHT);
+    expect(study.progress.records[questions[0]]).toEqual({ correct: 1, wrong: 1, last: "right" });
+  });
+
   it("allows only one mock exam at a time and keeps past results newest first", () => {
     const { study, clock } = setup();
     study.startMockExam();

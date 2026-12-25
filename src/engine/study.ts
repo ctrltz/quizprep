@@ -143,6 +143,7 @@ export class Study {
 
   /** Checks an answer and, unless record is false, counts it toward the question's learned status. */
   answer(number: string, letter: Letter, { record = true }: { record?: boolean } = {}): boolean {
+    this.expireMockExam(); // an expired exam's older answers must not land after this one
     const isCorrect = this.question(number).correct === letter;
     if (record) {
       this.record(number, isCorrect);
