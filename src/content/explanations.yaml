@@ -1,13 +1,76 @@
 # Explanations and terms, by BAMF question number ("1"–"300", "SN-1" …).
 # Both are optional. The tests fail on unknown question numbers, on term text that
 # is not in the question's prompt or options, and on terms missing from terms.yaml.
-#
-# "3":
-#   explanation: |
-#     In einem **Rechtsstaat** gelten die Gesetze für alle, auch für den Staat.
-#   terms:
-#     # text exactly as it appears in the question (case-sensitive): term in terms.yaml
-#     Rechtsstaat: Rechtsstaat
-#     Gesetze: Gesetz
-# "SN-1":
-#   terms: [Landtag]   # a list is shorthand when the text is already the base form
+
+"3":
+  explanation: |
+    In einem **Rechtsstaat** gelten die Gesetze für alle, auch für den Staat.
+  terms:
+    # text exactly as it appears in the question (case-sensitive): term in terms.yaml
+    Rechtsstaat: Rechtsstaat
+
+"12":
+  terms:
+    Abgeordneten: Abgeordnete
+
+"13":
+  terms:
+    Abgeordneten: Abgeordnete
+
+"20":
+  terms:
+    rechtsstaatlich: Rechtsstaat
+
+"28":
+  terms:
+    Abgeordneten: Abgeordnete
+
+"34":
+  terms:
+    Rechtsstaat: Rechtsstaat
+
+"44":
+  terms:
+    Abgeordnete: Abgeordnete
+
+"51":
+  terms:
+    Rechtsstaat: Rechtsstaat
+
+"53":
+  terms:
+    Rechtsstaat: Rechtsstaat
+
+"57":
+  terms:
+    Abgeordnete: Abgeordnete
+    Abgeordneter: Abgeordnete
+
+"85":
+  terms:
+    Abgeordneten: Abgeordnete
+
+"89":
+  terms:
+    Abgeordneten: Abgeordnete
+
+"98":
+  terms:
+    Abgeordnete: Abgeordnete
+    Abgeordneten: Abgeordnete
+
+"128":
+  terms:
+    Abgeordnete: Abgeordnete
+
+"140":
+  terms:
+    Schöffin/ein Schöffe: Schöffe/Schöffin
+
+"141":
+  terms:
+    Schöffin/ein Schöffe: Schöffe/Schöffin
+
+"232":
+  terms:
+    Abgeordneten: Abgeordnete
