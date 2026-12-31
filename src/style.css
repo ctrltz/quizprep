@@ -310,6 +310,13 @@ figcaption {
   cursor: pointer;
 }
 
+/* long compounds like "Ministerpräsidentinnen/Ministerpräsidenten." have no break point */
+.option-text {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
 .option[aria-disabled="true"] {
   cursor: default;
   opacity: 1;
