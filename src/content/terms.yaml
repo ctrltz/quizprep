@@ -2,7 +2,27 @@
 # Each term is written in its base form, with one definition shared by every question that uses it.
 # Definitions can be in any language and use **bold**, *italics* and [links](https://…).
 # Questions name the terms they use in explanations.yaml. Terms no question uses yet are fine.
-#
-# Rechtsstaat: |
-#   Государство, в котором все — включая само государство — подчиняются законам.
+
+Rechtsstaat: |
+  Ein Staat, in dem alle – auch der Staat selbst – an die Gesetze gebunden sind.
+  Unabhängige Gerichte schützen die Rechte der Menschen, auch gegen den Staat.
+
+  **Правовое государство** — государство, в котором все, включая само государство, подчиняются законам.
+  Независимые суды защищают права людей, в том числе от самого государства.
 # Gesetz: Eine Regel, die das Parlament beschlossen hat.
+
+Abgeordnete: |
+  Ein Mitglied eines Parlaments (Bundestag, Landtag oder Europäisches Parlament), das von den Bürgerinnen
+  und Bürgern gewählt wird. Das Wort wird wie ein Adjektiv gebeugt: *der Abgeordnete*, *ein Abgeordneter*,
+  *die Abgeordnete*, Plural *die Abgeordneten*.
+
+  **Депутат(ка)** — член парламента (Бундестага, ландтага или Европарламента), избранный гражданами на выборах.
+  Склоняется как прилагательное: *der Abgeordnete*, *ein Abgeordneter*, *die Abgeordnete*, мн. ч. *die Abgeordneten*.
+
+Schöffe/Schöffin: |
+  Eine Bürgerin oder ein Bürger ohne juristische Ausbildung, die/der zusammen mit Berufsrichterinnen
+  und Berufsrichtern über Strafprozesse entscheidet, mit gleichem Stimmrecht. Es ist ein Ehrenamt
+  (ohne Bezahlung); man wird für 5 Jahre gewählt.
+
+  **Народный заседатель** — гражданин без юридического образования, который вместе с профессиональными судьями
+  решает уголовные дела, с тем же правом голоса. Это почётная (неоплачиваемая) должность; избирают на 5 лет.
