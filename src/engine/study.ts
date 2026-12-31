@@ -66,6 +66,13 @@ export interface Overview {
   recentResults: MockExamResult[];
 }
 
+export interface CategoryStats {
+  category: string;
+  total: number;
+  seen: number;
+  learned: number;
+}
+
 export type ImportResult = { ok: true } | { ok: false; error: string };
 
 export function emptyProgress(): Progress {
@@ -358,6 +365,21 @@ export class Study {
       starred: set.filter((q) => this.isStarred(q.number)).length,
       recentResults: this.mockExamResults().slice(0, recent),
     };
+  }
+
+  /** Seen and learned counts per category of the study set, in the order of categories(). */
+  categoryStats(): CategoryStats[] {
+    this.expireMockExam();
+    const set = this.studySet();
+    return this.categories().map((category) => {
+      const questions = set.filter((q) => q.category === category);
+      return {
+        category,
+        total: questions.length,
+        seen: questions.filter((q) => this.isSeen(q.number)).length,
+        learned: questions.filter((q) => this.isLearned(q.number)).length,
+      };
+    });
   }
 
   // --- export, import, reset ---

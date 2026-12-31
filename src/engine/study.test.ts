@@ -339,6 +339,19 @@ describe("browse grid and overview", () => {
     expect(overview).toMatchObject({ total: 50, seen: 2, learned: 1, starred: 1 });
     expect(overview.recentResults).toHaveLength(1);
   });
+
+  it("counts seen and learned per category within the study set", () => {
+    const { study } = setup();
+    study.answer("1", WRONG); // Grundrechte, seen
+    answerTimes(study, "2", RIGHT, 3); // Wahlen, learned
+    answerTimes(study, "SN-1", RIGHT, 3); // Föderalismus, learned
+    study.answer("BY-1", RIGHT); // not in the study set
+    expect(study.categoryStats()).toEqual([
+      { category: "Föderalismus", total: 10, seen: 1, learned: 1 },
+      { category: "Grundrechte", total: 20, seen: 1, learned: 0 },
+      { category: "Wahlen", total: 20, seen: 1, learned: 1 },
+    ]);
+  });
 });
 
 describe("export, import and reset", () => {
