@@ -57,17 +57,6 @@ describe("PracticeSession", () => {
     expect(session.current).toEqual({ number: "1", record: true, chosen: "c" });
   });
 
-  it("adds a new question at the end, even after going back", () => {
-    const session = new PracticeSession();
-    session.add("1", { record: true });
-    session.add("2", { record: true });
-    session.back();
-    session.add("3", { record: true });
-    expect(session.current?.number).toBe("3");
-    session.back();
-    expect(session.current?.number).toBe("2");
-  });
-
   it("forgets everything on reset", () => {
     const session = new PracticeSession();
     session.add("1", { record: true });

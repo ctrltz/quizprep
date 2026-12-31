@@ -196,6 +196,7 @@ export function practiceScreen(ctx: Context, { starredOnly = false } = {}): Scre
   function draw() {
     const pick = study.nextPracticeQuestion({ ...settings, starredOnly, includeLearned, previous: session.last });
     if (pick.type === "empty") {
+      pastEnd = session.current !== undefined; // e.g. the last starred question was just unstarred
       fill(area,
         h(
           "p",
@@ -204,6 +205,7 @@ export function practiceScreen(ctx: Context, { starredOnly = false } = {}): Scre
             ? "Du hast noch keine Fragen markiert. Markiere schwierige Fragen mit ☆, um sie hier zu üben."
             : "Keine Fragen für diese Auswahl.",
         ),
+        pastEnd ? nav(null) : null,
       );
       return;
     }
