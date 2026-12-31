@@ -18,6 +18,7 @@ import {
   settingsScreen,
   singleQuestionScreen,
   startScreen,
+  statsScreen,
 } from "./ui/screens";
 import "./style.css";
 
@@ -60,6 +61,8 @@ function route(hash: string): Screen {
     case "pruefung":
       if (parts[1] === "ergebnis") return examResultScreen(ctx, Number(parts[2]));
       return examScreen(ctx, Number(parts[1] ?? 1));
+    case "statistik":
+      return statsScreen(ctx);
     case "einstellungen":
       return settingsScreen(ctx);
     default:

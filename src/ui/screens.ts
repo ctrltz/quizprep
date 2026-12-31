@@ -53,8 +53,8 @@ export function startScreen({ study }: Context): Screen {
       h(
         "section",
         { class: "stats" },
-        stat(`${overview.seen}/${overview.total}`, "gesehen"),
-        stat(`${overview.learned}`, "gelernt"),
+        stat(`${overview.seen}/${overview.total}`, "gesehen", STATS_HREF),
+        stat(`${overview.learned}`, "gelernt", STATS_HREF),
         stat(`${overview.starred}`, "markiert"),
       ),
       exam ? link("#/pruefung", "Laufende Prüfung fortsetzen", "button primary") : null,
@@ -80,8 +80,55 @@ export function startScreen({ study }: Context): Screen {
   };
 }
 
-function stat(value: string, label: string): HTMLElement {
-  return h("div", { class: "stat" }, h("strong", {}, value), h("span", {}, label));
+const STATS_HREF = "#/statistik";
+
+function stat(value: string, label: string, href?: string): HTMLElement {
+  return h(href ? "a" : "div", { class: "stat", href }, h("strong", {}, value), h("span", {}, label));
+}
+
+// --- statistics per category ---
+
+export function statsScreen({ study }: Context): Screen {
+  const overview = study.overview();
+  const all = { category: "Alle Themen", total: overview.total, seen: overview.seen, learned: overview.learned };
+  return {
+    title: "Statistik",
+    content: h(
+      "div",
+      { class: "stack" },
+      h(
+        "p",
+        { class: "legend muted small" },
+        h("span", { class: "swatch learned" }), "gelernt ",
+        h("span", { class: "swatch seen" }), "gesehen ",
+        h("span", { class: "swatch" }), "neu",
+      ),
+      h("ul", { class: "category-stats" }, categoryRow(all, "total"), study.categoryStats().map((c) => categoryRow(c))),
+    ),
+  };
+}
+
+function categoryRow(
+  { category, total, seen, learned }: { category: string; total: number; seen: number; learned: number },
+  className?: string,
+): HTMLElement {
+  const percent = (n: number) => `${total ? (n / total) * 100 : 0}%`;
+  return h(
+    "li",
+    { class: className },
+    h(
+      "div",
+      { class: "category-head" },
+      h("span", {}, category),
+      h("span", { class: "muted small" }, `${seen}/${total} gesehen · ${learned} gelernt`),
+    ),
+    h(
+      "div",
+      { class: "bar", role: "img", "aria-label": `${seen} von ${total} gesehen, ${learned} gelernt` },
+      h("span", { class: "learned", style: `width: ${percent(learned)}` }),
+      h("span", { class: "seen", style: `width: ${percent(seen - learned)}` }),
+    ),
+  );
 }
 
 // --- practice ---
