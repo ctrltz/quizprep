@@ -1,4 +1,5 @@
 import type { Annotations } from "../engine/annotations";
+import { PracticeSession } from "../engine/practiceSession";
 import { MOCK_EXAM_GENERAL, MOCK_EXAM_STATE, PASS_MARK, type PracticeOptions, type Study } from "../engine/study";
 import { type Letter, type MockExamResult, STATES, type StateCode } from "../engine/types";
 import { fill, h, link } from "./dom";
@@ -158,20 +159,44 @@ export function practiceScreen(ctx: Context, { starredOnly = false } = {}): Scre
   const { study, annotations } = ctx;
   const settings: PracticeOptions = starredOnly ? {} : loadPracticeSettings();
   let includeLearned = false;
-  let previous: string | undefined;
+  const session = new PracticeSession();
+  /** Showing the "all learned" card, one step past the last question in the session. */
+  let pastEnd = false;
   const area = h("div", { class: "stack" });
 
   const filters = starredOnly ? null : practiceFilters(study, settings, () => {
     savePracticeSettings(settings);
     includeLearned = false;
-    previous = undefined;
-    next();
+    session.reset();
+    pastEnd = false;
+    draw();
   });
 
-  function next() {
-    const pick = study.nextPracticeQuestion({ ...settings, starredOnly, includeLearned, previous });
+  function back() {
+    if (pastEnd) pastEnd = false;
+    else if (!session.back()) return;
+    show();
+  }
+
+  function advance() {
+    if (session.forward()) show();
+    else draw();
+  }
+
+  function nav(skip: HTMLButtonElement | null): HTMLElement {
+    const canGoBack = pastEnd ? session.current !== undefined : session.canGoBack;
+    return h(
+      "nav",
+      { class: "row", "aria-label": "Fragen" },
+      h("button", { type: "button", class: "button", disabled: !canGoBack, onclick: back }, "← Zurück"),
+      skip,
+    );
+  }
+
+  function draw() {
+    const pick = study.nextPracticeQuestion({ ...settings, starredOnly, includeLearned, previous: session.last });
     if (pick.type === "empty") {
-      fill(area, 
+      fill(area,
         h(
           "p",
           { class: "card" },
@@ -183,7 +208,8 @@ export function practiceScreen(ctx: Context, { starredOnly = false } = {}): Scre
       return;
     }
     if (pick.type === "allLearned") {
-      fill(area, 
+      pastEnd = true;
+      fill(area,
         h(
           "section",
           { class: "card center stack" },
@@ -196,28 +222,45 @@ export function practiceScreen(ctx: Context, { starredOnly = false } = {}): Scre
               class: "button",
               onclick: () => {
                 includeLearned = true;
-                next();
+                pastEnd = false;
+                draw();
               },
             },
             "Gelernte Fragen trotzdem üben",
           ),
         ),
+        nav(null),
       );
       return;
     }
-    previous = pick.number;
-    fill(area, 
-      answerableQuestion(study, study.question(pick.number), {
-        record: !includeLearned || starredOnly,
-        onNext: next,
-        terms: annotations.terms(pick.number),
-        explanation: annotations.explanation(pick.number),
+    session.add(pick.number, { record: !includeLearned || starredOnly });
+    show();
+  }
+
+  function show() {
+    const entry = session.current!;
+    const skip =
+      entry.chosen === undefined
+        ? h("button", { type: "button", class: "button", onclick: advance }, "Überspringen →")
+        : null;
+    fill(area,
+      answerableQuestion(study, study.question(entry.number), {
+        record: entry.record,
+        chosen: entry.chosen,
+        onAnswer: (letter) => {
+          session.answer(letter);
+          skip?.remove();
+        },
+        onNext: advance,
+        terms: annotations.terms(entry.number),
+        explanation: annotations.explanation(entry.number),
       }),
-      includeLearned && !starredOnly ? h("p", { class: "muted small" }, "Freies Üben: Antworten werden nicht gezählt.") : null,
+      nav(skip),
+      entry.record ? null : h("p", { class: "muted small" }, "Freies Üben: Antworten werden nicht gezählt."),
     );
   }
 
-  next();
+  draw();
   return {
     title: starredOnly ? "Markierte Fragen" : "Üben",
     content: h("div", { class: "stack" }, filters, area),

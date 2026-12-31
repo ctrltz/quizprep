@@ -165,6 +165,11 @@ button {
   cursor: pointer;
 }
 
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .row .button {
   width: auto;
   flex: 1;

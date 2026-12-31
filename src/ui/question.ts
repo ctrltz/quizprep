@@ -88,8 +88,11 @@ export function questionBody({ question, chosen, reveal, onChoose, terms = [] }:
 export function answerableQuestion(
   study: Study,
   question: Question,
-  { record = true, onNext, terms, explanation }: {
+  { record = true, chosen: alreadyChosen, onAnswer, onNext, terms, explanation }: {
     record?: boolean;
+    /** An answer given earlier: the question opens answered and locked. */
+    chosen?: Letter;
+    onAnswer?: (letter: Letter) => void;
     onNext?: () => void;
     terms?: TermInQuestion[];
     /** Shown once the question is answered. */
@@ -117,6 +120,7 @@ export function answerableQuestion(
           ? undefined
           : (letter) => {
               study.answer(question.number, letter, { record });
+              onAnswer?.(letter);
               render(letter);
             },
       }),
@@ -137,6 +141,6 @@ export function answerableQuestion(
     );
     if (answered) root.querySelector<HTMLButtonElement>(".card-footer .primary")?.focus({ preventScroll: true });
   };
-  render();
+  render(alreadyChosen);
   return root;
 }
