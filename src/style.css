@@ -515,7 +515,7 @@ select {
 .cell-star {
   position: absolute;
   top: 2px;
-  right: 4px;
+  right: 2px;
   color: var(--star);
   font-size: 0.75rem;
   line-height: 1;
