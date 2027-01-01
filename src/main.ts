@@ -21,6 +21,7 @@ import {
   settingsScreen,
   singleQuestionScreen,
   startScreen,
+  statesNoteScreen,
   statsScreen,
 } from "./ui/screens";
 import "./style.css";
@@ -67,6 +68,7 @@ function route(hash: string): Screen {
       return examScreen(ctx, Number(parts[1] ?? 1));
     case "notizen":
       if (parts[1] === "regierung") return governmentNoteScreen();
+      if (parts[1] === "bundeslaender") return statesNoteScreen();
       return parts[1] ? notFound() : notesScreen();
     case "statistik":
       return statsScreen(ctx);
