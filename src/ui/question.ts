@@ -90,7 +90,7 @@ export function questionBody({ question, chosen, reveal, onChoose, terms = [], h
 export function answerableQuestion(
   study: Study,
   question: Question,
-  { record = true, chosen: alreadyChosen, onAnswer, onNext, terms, explanation }: {
+  { record = true, chosen: alreadyChosen, onAnswer, onNext, terms, explanation, highlightNegation }: {
     record?: boolean;
     /** An answer given earlier: the question opens answered and locked. */
     chosen?: Letter;
@@ -99,6 +99,7 @@ export function answerableQuestion(
     terms?: TermInQuestion[];
     /** Shown once the question is answered. */
     explanation?: string;
+    highlightNegation?: boolean;
   },
 ): HTMLElement {
   const root = h("section", { class: "card" });
@@ -118,6 +119,7 @@ export function answerableQuestion(
         chosen,
         reveal: answered,
         terms,
+        highlightNegation,
         onChoose: answered
           ? undefined
           : (letter) => {

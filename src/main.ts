@@ -3,6 +3,7 @@ import explanations from "./content/explanations.yaml";
 import terms from "./content/terms.yaml";
 import catalogueData from "./data/catalogue.json";
 import { buildAnnotations } from "./engine/annotations";
+import { loadDisplaySettings, saveDisplaySettings } from "./engine/displaySettings";
 import { loadProgress, saveProgress } from "./engine/storage";
 import { Study } from "./engine/study";
 import type { Catalogue } from "./engine/types";
@@ -42,7 +43,8 @@ const navigate = (hash: string) => {
   if (location.hash === hash) render();
   else location.hash = hash;
 };
-const ctx: Context = { study, annotations, navigate };
+const display = loadDisplaySettings(storage);
+const ctx: Context = { study, annotations, display, saveDisplay: () => saveDisplaySettings(storage, display), navigate };
 
 function route(hash: string): Screen {
   const [path] = hash.replace(/^#/, "").split("?");
