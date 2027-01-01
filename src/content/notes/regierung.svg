@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1004 860" role="group" aria-labelledby="maptitle">
+  <title id="maptitle">Staatsaufbau Deutschlands: Legislative, Exekutive und Judikative auf den drei Ebenen Bund, Land und Gemeinde. Das Volk wählt Bundestag, Landtag und Gemeinderat.</title>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <!-- Das Volk -->
+  <rect x="16" y="16" width="100" height="828" rx="12" class="c-volk"/>
+  <text x="66" y="46" text-anchor="middle" class="t">Das Volk</text>
+  <text x="66" y="68" text-anchor="middle" class="vlbl">Alle Staats-</text>
+  <text x="66" y="82" text-anchor="middle" class="vlbl">gewalt geht</text>
+  <text x="66" y="96" text-anchor="middle" class="vlbl">vom Volke aus</text>
+  <text x="66" y="134" text-anchor="middle" class="vlbl">Wahlen: frei,</text>
+  <text x="66" y="148" text-anchor="middle" class="vlbl">gleich, geheim</text>
+
+  <text x="66" y="198" text-anchor="middle" class="lbl">Bundestags-</text>
+  <text x="66" y="211" text-anchor="middle" class="lbl">wahl, 4 Jahre</text>
+  <path d="M100,220 H160" class="arrow" marker-end="url(#ah)"/>
+
+  <text x="66" y="624" text-anchor="middle" class="lbl">Landtags-</text>
+  <text x="66" y="637" text-anchor="middle" class="lbl">wahl</text>
+  <path d="M100,646 H160" class="arrow" marker-end="url(#ah)"/>
+
+  <text x="66" y="772" text-anchor="middle" class="lbl">Kommunal-</text>
+  <text x="66" y="785" text-anchor="middle" class="lbl">wahl</text>
+  <path d="M100,794 H160" class="arrow" marker-end="url(#ah)"/>
+
+  <!-- Columns + explanations -->
+  <rect x="150" y="16" width="250" height="828" rx="12" class="c-leg"/>
+  <rect x="444" y="16" width="250" height="828" rx="12" class="c-exe"/>
+  <rect x="738" y="16" width="250" height="828" rx="12" class="c-jud"/>
+
+  <text x="164" y="44" class="colhead f-leg">LEGISLATIVE</text>
+  <text x="164" y="63" class="colsub">gesetzgebende Gewalt</text>
+  <text x="164" y="86" class="expl">Gewählte Parlamente beraten</text>
+  <text x="164" y="102" class="expl">und beschließen die Gesetze.</text>
+
+  <text x="458" y="44" class="colhead f-exe">EXEKUTIVE</text>
+  <text x="458" y="63" class="colsub">ausführende Gewalt</text>
+  <text x="458" y="86" class="expl">Regierung und Verwaltung</text>
+  <text x="458" y="102" class="expl">setzen die Gesetze um.</text>
+
+  <text x="752" y="44" class="colhead f-jud">JUDIKATIVE</text>
+  <text x="752" y="63" class="colsub">rechtsprechende Gewalt</text>
+  <text x="752" y="86" class="expl">Unabhängige Gerichte prüfen,</text>
+  <text x="752" y="102" class="expl">ob Gesetze eingehalten werden.</text>
+
+  <!-- Band 1: Bund -->
+  <line x1="150" y1="124" x2="988" y2="124" class="rule"/>
+  <text x="164" y="146" class="band">1 · BUND</text>
+  <text x="231" y="146" class="bandsub">ganz Deutschland</text>
+
+  <rect x="162" y="158" width="226" height="126" rx="8" class="box s-leg"/>
+  <text x="176" y="184" class="t">Bundestag</text>
+  <text x="176" y="204" class="now">heute: größte Fraktionen</text>
+  <text x="176" y="219" class="now">CDU/CSU und AfD</text>
+  <text x="176" y="240">beschließt die Bundesgesetze</text>
+  <text x="176" y="256">kontrolliert die Regierung</text>
+  <text x="176" y="275" class="sub">Sitz: Reichstag, Berlin</text>
+
+  <path d="M275,284 V316" class="arrow" marker-end="url(#ah)"/>
+  <text x="284" y="305" class="lbl">alle Abgeordneten</text>
+
+  <rect x="162" y="318" width="226" height="106" rx="8" class="box s-neutral"/>
+  <text x="176" y="344" class="t">Bundesversammlung</text>
+  <text x="176" y="366">Bundestag + gleich viele</text>
+  <text x="176" y="382">Delegierte der Länder</text>
+  <text x="176" y="412" class="sub">trifft sich nur zur Präsidentenwahl</text>
+
+  <rect x="162" y="444" width="226" height="92" rx="8" class="box s-leg"/>
+  <text x="176" y="470" class="t">Bundesrat</text>
+  <text x="176" y="490">Vertreter der Landes-</text>
+  <text x="176" y="506">regierungen; die Länder</text>
+  <text x="176" y="522">wirken an Bundesgesetzen mit</text>
+
+  <!-- Bundestag -> Bundesregierung -->
+  <path d="M388,221 H454" class="arrow" marker-end="url(#ah)"/>
+  <text x="421" y="212" text-anchor="middle" class="lbl">wählt</text>
+  <text x="421" y="237" text-anchor="middle" class="lbl">Kanzler/in</text>
+
+  <!-- Bundesversammlung -> Bundespräsident -->
+  <path d="M388,371 H454" class="arrow" marker-end="url(#ah)"/>
+  <text x="421" y="362" text-anchor="middle" class="lbl">wählt</text>
+  <text x="421" y="387" text-anchor="middle" class="lbl">für 5 Jahre</text>
+
+  <rect x="456" y="158" width="226" height="126" rx="8" class="box s-exe"/>
+  <text x="470" y="184" class="t">Bundesregierung</text>
+  <text x="470" y="204" class="now">heute: Friedrich Merz</text>
+  <text x="470" y="224">Kanzler/in + Minister/innen</text>
+  <text x="470" y="240">Kanzler/in leitet das Kabinett</text>
+  <text x="470" y="275" class="sub">auch: Bundeskabinett</text>
+
+  <path d="M480,318 V286" class="arrow" marker-end="url(#ah)"/>
+  <text x="490" y="299" class="lbl">schlägt Kanzler/in vor,</text>
+  <text x="490" y="313" class="lbl">ernennt die Minister/innen</text>
+
+  <rect x="456" y="318" width="226" height="106" rx="8" class="box s-exe"/>
+  <text x="470" y="344" class="t">Bundespräsident/in</text>
+  <text x="470" y="364" class="now">heute: Frank-Walter Steinmeier</text>
+  <text x="470" y="384">Staatsoberhaupt,</text>
+  <text x="470" y="400">repräsentiert das Land</text>
+  <text x="470" y="414" class="sub">nicht vom Volk direkt gewählt</text>
+
+  <rect x="750" y="158" width="226" height="126" rx="8" class="box s-jud"/>
+  <text x="764" y="184" class="t" style="font-size:14.5px">Bundesverfassungsgericht</text>
+  <text x="764" y="206">legt das Grundgesetz aus</text>
+  <text x="764" y="224">kann verfassungswidrige</text>
+  <text x="764" y="240">Parteien verbieten</text>
+  <text x="764" y="275" class="sub">Sitz: Karlsruhe</text>
+
+  <rect x="750" y="318" width="226" height="106" rx="8" class="box s-jud"/>
+  <text x="764" y="344" class="t">Oberste Bundesgerichte</text>
+  <text x="764" y="366">z. B. Bundesgerichtshof,</text>
+  <text x="764" y="382">Bundesarbeitsgericht</text>
+  <text x="764" y="412" class="sub">letzte Instanz</text>
+
+  <!-- Landesregierungen -> Bundesrat -->
+  <path d="M540,590 V490 H390" class="arrow" marker-end="url(#ah)"/>
+  <text x="550" y="520" class="lbl">senden Vertreter</text>
+  <text x="550" y="534" class="lbl">in den Bundesrat</text>
+
+  <!-- Band 2: Land -->
+  <line x1="150" y1="556" x2="988" y2="556" class="rule"/>
+  <text x="164" y="578" class="band">2 · LAND</text>
+  <text x="232" y="578" class="bandsub">16 Bundesländer</text>
+
+  <rect x="162" y="590" width="226" height="92" rx="8" class="box s-leg"/>
+  <text x="176" y="616" class="t">Landtag</text>
+  <text x="176" y="636">Parlament des Landes</text>
+  <text x="176" y="652">beschließt Landesgesetze</text>
+  <text x="176" y="671" class="sub">z. B. zu Schulen</text>
+
+  <path d="M388,636 H454" class="arrow" marker-end="url(#ah)"/>
+  <text x="421" y="627" text-anchor="middle" class="lbl">wählt</text>
+
+  <rect x="456" y="590" width="226" height="92" rx="8" class="box s-exe"/>
+  <text x="470" y="616" class="t">Landesregierung</text>
+  <text x="470" y="636">Chef/in: Ministerpräsident/in</text>
+  <text x="470" y="652">vom Landtag gewählt</text>
+  <text x="470" y="671" class="sub">in Stadtstaaten: Senat</text>
+
+  <rect x="750" y="590" width="226" height="92" rx="8" class="box s-jud"/>
+  <text x="764" y="616" class="t">Gerichte der Länder</text>
+  <text x="764" y="636">Amts-, Land- und</text>
+  <text x="764" y="652">Oberlandesgerichte</text>
+  <text x="764" y="671" class="sub">dazu ein Landesverfassungsgericht</text>
+
+  <!-- Band 3: Gemeinde -->
+  <line x1="150" y1="704" x2="988" y2="704" class="rule"/>
+  <text x="164" y="726" class="band">3 · GEMEINDE</text>
+  <text x="270" y="726" class="bandsub">Städte und Gemeinden, die unterste politische Stufe</text>
+
+  <rect x="162" y="738" width="226" height="92" rx="8" class="box s-leg"/>
+  <text x="176" y="764" class="t">Gemeinderat</text>
+  <text x="176" y="784">in Städten: Stadtrat</text>
+  <text x="176" y="800">beschließt örtliche Regeln</text>
+  <text x="176" y="819" class="sub">rechtlich Teil der Verwaltung</text>
+
+  <rect x="456" y="738" width="226" height="92" rx="8" class="box s-exe"/>
+  <text x="470" y="764" class="t">Bürgermeister/in</text>
+  <text x="470" y="784">Oberhaupt der Gemeinde,</text>
+  <text x="470" y="800">leitet die Verwaltung</text>
+  <text x="470" y="819" class="sub">z. B. Ordnungsamt, Meldeamt</text>
+
+  <text x="863" y="780" text-anchor="middle" class="empty">keine eigenen Gerichte,</text>
+  <text x="863" y="798" text-anchor="middle" class="empty">zuständig sind die Länder</text>
+</svg>

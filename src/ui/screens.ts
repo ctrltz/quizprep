@@ -6,6 +6,7 @@ import { type Letter, type MockExamResult, STATES, type StateCode } from "../eng
 import { fill, h, link } from "./dom";
 import { explanationCard } from "./annotations";
 import { answerableQuestion, questionBody, questionLabel, starButton } from "./question";
+import regierungDiagram from "../content/notes/regierung.svg?raw";
 
 export interface Screen {
   title: string;
@@ -82,6 +83,7 @@ export function startScreen({ study }: Context): Screen {
         link("#/ueben", "Üben", "button primary"),
         link("#/markiert", "Markierte Fragen üben"),
         link("#/fragen", "Alle Fragen"),
+        link("#/notizen", "Notizen"),
         exam ? null : link("#/pruefung", "Prüfung simulieren"),
         link("#/einstellungen", "Einstellungen"),
       ),
@@ -99,6 +101,33 @@ export function startScreen({ study }: Context): Screen {
 }
 
 const STATS_HREF = "#/statistik";
+
+// --- notes ---
+
+export function notesScreen(): Screen {
+  return {
+    title: "Notizen",
+    content: h("nav", { class: "menu" }, link("#/notizen/regierung", "Regierung")),
+  };
+}
+
+export function governmentNoteScreen(): Screen {
+  const diagram = h("figure", { class: "note-diagram" });
+  diagram.innerHTML = regierungDiagram; // a bundled file from src/content, not user input
+  return {
+    title: "Regierung",
+    content: h(
+      "div",
+      { class: "stack" },
+      h(
+        "p",
+        { class: "muted small" },
+        "Von links nach rechts die drei Staatsgewalten, von oben nach unten die drei Ebenen: Bund, Länder und Gemeinden.",
+      ),
+      diagram,
+    ),
+  };
+}
 
 function stat(value: string, label: string, href?: string): HTMLElement {
   return h(href ? "a" : "div", { class: "stat", href }, h("strong", {}, value), h("span", {}, label));

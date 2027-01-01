@@ -71,3 +71,7 @@ _Avoid_: Mastered, done, completed
 **Starred question**:
 A question the user has marked as a problem; any question can be starred or unstarred at any time.
 _Avoid_: Weak spot, bookmark, favourite, flagged
+
+**Note**:
+A hand-made study page on one topic that many questions share (e.g. "Regierung"), reached from "Notizen" and not tied to any single question.
+_Avoid_: Cheat sheet, summary, article

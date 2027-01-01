@@ -769,3 +769,73 @@ select {
 .swatch:first-child {
   margin-left: 0;
 }
+
+/* --- notes --- */
+
+/* The diagram is wider than the text column: let it use the window width, up to its natural size. */
+.note-diagram {
+  --leg: #2f5fa8;
+  --leg-bg: #e7eef9;
+  --exe: #a8620f;
+  --exe-bg: #fbf0e1;
+  --jud: #8a2a45;
+  --jud-bg: #f7e6eb;
+  --volk: #e9ebef;
+  --neutral: #6b7280;
+  --rule: #9aa1ad;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100vw - 48px), 1004px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+@media (prefers-color-scheme: dark) {
+  .note-diagram {
+    --leg: #7ea6e8;
+    --leg-bg: #17223a;
+    --exe: #e0a45a;
+    --exe-bg: #2c2114;
+    --jud: #e08aa2;
+    --jud-bg: #2e1820;
+    --volk: #242830;
+    --neutral: #9ca3af;
+    --rule: #5b6270;
+  }
+}
+
+.note-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.note-diagram text { fill: var(--text); font-size: 12px; }
+.note-diagram .t { font-weight: 700; font-size: 16px; }
+.note-diagram .sub { fill: var(--muted); font-size: 11px; }
+.note-diagram .now { font-weight: 700; font-style: italic; }
+.note-diagram .colhead { font-weight: 800; font-size: 15px; letter-spacing: 0.08em; }
+.note-diagram .colsub { font-weight: 600; }
+.note-diagram .expl { fill: var(--muted); }
+.note-diagram .band { font-weight: 800; font-size: 13px; letter-spacing: 0.1em; }
+.note-diagram .bandsub { fill: var(--muted); }
+.note-diagram .lbl { font-size: 11px; font-weight: 600; }
+.note-diagram .vlbl { font-size: 11px; fill: var(--muted); }
+.note-diagram .empty { fill: var(--muted); font-style: italic; }
+.note-diagram .c-leg { fill: var(--leg-bg); }
+.note-diagram .s-leg { stroke: var(--leg); }
+.note-diagram .f-leg { fill: var(--leg); }
+.note-diagram .c-exe { fill: var(--exe-bg); }
+.note-diagram .s-exe { stroke: var(--exe); }
+.note-diagram .f-exe { fill: var(--exe); }
+.note-diagram .c-jud { fill: var(--jud-bg); }
+.note-diagram .s-jud { stroke: var(--jud); }
+.note-diagram .f-jud { fill: var(--jud); }
+.note-diagram .c-volk { fill: var(--volk); }
+.note-diagram .box { fill: var(--surface); stroke-width: 1.5; }
+.note-diagram .s-neutral { stroke: var(--neutral); }
+.note-diagram .rule { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 4; }
+.note-diagram .arrow { fill: none; stroke: var(--text); stroke-width: 1.6; }
+.note-diagram .arrowhead { fill: var(--text); }
