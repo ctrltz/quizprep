@@ -1,4 +1,5 @@
-import type { Annotations } from "../engine/annotations";
+import type { Annotations, TermInQuestion } from "../engine/annotations";
+import type { DisplaySettings } from "../engine/displaySettings";
 import { PracticeSession } from "../engine/practiceSession";
 import { MOCK_EXAM_GENERAL, MOCK_EXAM_STATE, PASS_MARK, type PracticeOptions, type Study } from "../engine/study";
 import { type Letter, type MockExamResult, STATES, type StateCode } from "../engine/types";
@@ -16,7 +17,23 @@ export interface Screen {
 export interface Context {
   study: Study;
   annotations: Annotations;
+  /** What to show alongside questions outside the mock exam; change it, then call saveDisplay. */
+  display: DisplaySettings;
+  saveDisplay: () => void;
   navigate: (hash: string) => void;
+}
+
+/** A question's terms, explanation and negation marks, as far as the display settings allow. */
+function annotationsFor({ annotations, display }: Context, number: string): {
+  terms: TermInQuestion[];
+  explanation: string | undefined;
+  highlightNegation: boolean;
+} {
+  return {
+    terms: display.terms ? annotations.terms(number) : [],
+    explanation: display.explanations ? annotations.explanation(number) : undefined,
+    highlightNegation: display.negation,
+  };
 }
 
 const dateFormat = new Intl.DateTimeFormat("de-DE", { dateStyle: "medium", timeStyle: "short" });
@@ -156,7 +173,7 @@ function savePracticeSettings(options: PracticeOptions): void {
 }
 
 export function practiceScreen(ctx: Context, { starredOnly = false } = {}): Screen {
-  const { study, annotations } = ctx;
+  const { study } = ctx;
   const settings: PracticeOptions = starredOnly ? {} : loadPracticeSettings();
   let includeLearned = false;
   const session = new PracticeSession();
@@ -254,8 +271,7 @@ export function practiceScreen(ctx: Context, { starredOnly = false } = {}): Scre
           skip?.remove();
         },
         onNext: advance,
-        terms: annotations.terms(entry.number),
-        explanation: annotations.explanation(entry.number),
+        ...annotationsFor(ctx, entry.number),
       }),
       nav(skip),
       entry.record ? null : h("p", { class: "muted small" }, "Freies Üben: Antworten werden nicht gezählt."),
@@ -368,7 +384,7 @@ export function browseScreen({ study }: Context): Screen {
 }
 
 export function singleQuestionScreen(ctx: Context, number: string): Screen {
-  const { study, annotations } = ctx;
+  const { study } = ctx;
   const set = study.studySet();
   const index = set.findIndex((q) => q.number === number);
   if (index < 0) return notFound();
@@ -378,7 +394,7 @@ export function singleQuestionScreen(ctx: Context, number: string): Screen {
     content: h(
       "div",
       { class: "stack" },
-      answerableQuestion(study, set[index], { terms: annotations.terms(number), explanation: annotations.explanation(number) }),
+      answerableQuestion(study, set[index], annotationsFor(ctx, number)),
       h(
         "nav",
         { class: "row" },
@@ -512,7 +528,8 @@ export function examScreen(ctx: Context, position: number): Screen {
   };
 }
 
-export function examResultScreen({ study, annotations }: Context, startedAt: number): Screen {
+export function examResultScreen(ctx: Context, startedAt: number): Screen {
+  const { study } = ctx;
   const result = study.mockExamResults().find((r) => r.startedAt === startedAt);
   if (!result) return notFound();
   return {
@@ -531,6 +548,7 @@ export function examResultScreen({ study, annotations }: Context, startedAt: num
       ...result.questions.map((number, i) => {
         const question = study.question(number);
         const chosen = result.answers[number];
+        const { terms, explanation, highlightNegation } = annotationsFor(ctx, number);
         return h(
           "section",
           { class: "card" },
@@ -549,8 +567,8 @@ export function examResultScreen({ study, annotations }: Context, startedAt: num
             ),
             starButton(study, number),
           ),
-          questionBody({ question, chosen, reveal: true, terms: annotations.terms(number) }),
-          explanationCard(annotations.explanation(number)),
+          questionBody({ question, chosen, reveal: true, terms, highlightNegation }),
+          explanationCard(explanation),
         );
       }),
       link("#/", "Zur Startseite"),
@@ -560,7 +578,38 @@ export function examResultScreen({ study, annotations }: Context, startedAt: num
 
 // --- settings ---
 
-export function settingsScreen({ study, navigate }: Context): Screen {
+const DISPLAY_OPTIONS: [keyof DisplaySettings, string, string][] = [
+  ["terms", "Begriffe erklären", "Schwierige Wörter in Fragen und Antworten markieren; antippen zeigt die Erklärung."],
+  ["explanations", "Erklärungen zeigen", "Nach dem Antworten erklären, warum die Antwort richtig ist."],
+  ["negation", "Verneinungen hervorheben", "„kein“, „verbieten“ und „nicht“ in Fragen rot zeigen."],
+];
+
+function displaySettings({ display, saveDisplay }: Context): HTMLElement {
+  return h(
+    "section",
+    { class: "card stack" },
+    h("h2", {}, "Anzeige"),
+    DISPLAY_OPTIONS.map(([key, label, hint]) =>
+      h(
+        "label",
+        { class: "toggle" },
+        h("input", {
+          type: "checkbox",
+          checked: display[key],
+          onchange: (event: Event) => {
+            display[key] = (event.target as HTMLInputElement).checked;
+            saveDisplay();
+          },
+        }),
+        h("span", {}, h("span", {}, label), h("span", { class: "muted small" }, hint)),
+      ),
+    ),
+    h("p", { class: "muted small" }, "Gilt überall außer während einer Prüfung: Dort wird nichts davon gezeigt."),
+  );
+}
+
+export function settingsScreen(ctx: Context): Screen {
+  const { study, navigate } = ctx;
   const message = h("p", { class: "muted", role: "status" });
   const stateSelect = h(
     "select",
@@ -615,6 +664,7 @@ export function settingsScreen({ study, navigate }: Context): Screen {
         { class: "card stack" },
         h("label", {}, h("span", {}, "Bundesland"), stateSelect),
       ),
+      displaySettings(ctx),
       h(
         "section",
         { class: "card stack" },
