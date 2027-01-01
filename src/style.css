@@ -382,6 +382,35 @@ figcaption {
   margin-bottom: 0;
 }
 
+.term-popover :is(ul, blockquote, img),
+.explanation :is(ul, blockquote, img) {
+  margin: 0 0 6px;
+}
+
+.term-popover :is(ul, blockquote, img):last-child,
+.explanation :is(ul, blockquote, img):last-child {
+  margin-bottom: 0;
+}
+
+.term-popover ul,
+.explanation ul {
+  padding-left: 1.3em;
+}
+
+.term-popover blockquote,
+.explanation blockquote {
+  padding-left: 10px;
+  border-left: 3px solid var(--border);
+  font-style: italic;
+}
+
+.term-popover img,
+.explanation img {
+  display: block;
+  max-width: 100%;
+  max-height: 180px;
+}
+
 .explanation {
   padding: 12px;
   border-radius: 8px;

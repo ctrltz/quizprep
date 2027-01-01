@@ -1,6 +1,8 @@
 /**
- * The small Markdown subset allowed in explanations and term definitions: paragraphs
- * (separated by blank lines), **bold**, *italics* and [links](https://…). Anything else is plain text.
+ * The small Markdown subset allowed in explanations and term definitions. Blocks are separated by
+ * blank lines: a paragraph, a list (every line starts with "- "), a quote (every line starts with
+ * ">") or an image on its own (`![alt](images/…)`, only the site's own images). Inside a block:
+ * **bold**, *italics* and [links](https://…). Anything else is plain text.
  */
 export type Inline =
   | { type: "text"; text: string }
@@ -8,9 +10,15 @@ export type Inline =
   | { type: "em"; text: string }
   | { type: "link"; text: string; href: string };
 
-export type Paragraph = Inline[];
+export type Block =
+  | { type: "paragraph"; inlines: Inline[] }
+  | { type: "list"; items: Inline[][] }
+  | { type: "quote"; inlines: Inline[] }
+  | { type: "image"; alt: string; src: string };
 
-const INLINE = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g;
+// `(?<!!)`: image syntax is never a link, even where it isn't a valid image
+const INLINE = /\*\*(.+?)\*\*|\*(.+?)\*|(?<!!)\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g;
+const IMAGE = /^!\[([^\]]*)\]\((images\/[\w-]+(?:\.[\w-]+)*)\)$/;
 
 function parseInline(text: string): Inline[] {
   const result: Inline[] = [];
@@ -32,10 +40,24 @@ function parseInline(text: string): Inline[] {
   return result;
 }
 
-export function parseMarkdown(source: string): Paragraph[] {
+function parseBlock(lines: string[]): Block {
+  if (lines.every((line) => line.startsWith("- "))) {
+    return { type: "list", items: lines.map((line) => parseInline(line.slice(2).trim())) };
+  }
+  if (lines.every((line) => line.startsWith(">"))) {
+    const text = lines.map((line) => line.slice(1).trim()).filter(Boolean).join(" ");
+    return { type: "quote", inlines: parseInline(text) };
+  }
+  const text = lines.join(" ");
+  const image = IMAGE.exec(text);
+  if (image) return { type: "image", alt: image[1], src: image[2] };
+  return { type: "paragraph", inlines: parseInline(text) };
+}
+
+export function parseMarkdown(source: string): Block[] {
   return source
     .split(/\n\s*\n/)
-    .map((block) => block.split("\n").map((line) => line.trim()).filter(Boolean).join(" "))
-    .filter(Boolean)
-    .map(parseInline);
+    .map((block) => block.split("\n").map((line) => line.trim()).filter(Boolean))
+    .filter((lines) => lines.length > 0)
+    .map(parseBlock);
 }

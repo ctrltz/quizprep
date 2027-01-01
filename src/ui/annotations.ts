@@ -1,27 +1,36 @@
 import { type Segment, type TermInQuestion, splitByTerms } from "../engine/annotations";
-import { parseMarkdown } from "../engine/markdown";
-import { h } from "./dom";
+import { type Inline, parseMarkdown } from "../engine/markdown";
+import { asset, h } from "./dom";
+
+function inlines(content: Inline[]): (string | HTMLElement)[] {
+  return content.map((inline) => {
+    switch (inline.type) {
+      case "text":
+        return inline.text;
+      case "strong":
+        return h("strong", {}, inline.text);
+      case "em":
+        return h("em", {}, inline.text);
+      case "link":
+        return h("a", { href: inline.href, target: "_blank", rel: "noopener noreferrer" }, inline.text);
+    }
+  });
+}
 
 /** Renders the Markdown subset of explanations and definitions as DOM nodes (never as HTML). */
 export function markdown(source: string): HTMLElement[] {
-  return parseMarkdown(source).map((paragraph) =>
-    h(
-      "p",
-      {},
-      paragraph.map((inline) => {
-        switch (inline.type) {
-          case "text":
-            return inline.text;
-          case "strong":
-            return h("strong", {}, inline.text);
-          case "em":
-            return h("em", {}, inline.text);
-          case "link":
-            return h("a", { href: inline.href, target: "_blank", rel: "noopener noreferrer" }, inline.text);
-        }
-      }),
-    ),
-  );
+  return parseMarkdown(source).map((block) => {
+    switch (block.type) {
+      case "paragraph":
+        return h("p", {}, inlines(block.inlines));
+      case "list":
+        return h("ul", {}, block.items.map((item) => h("li", {}, inlines(item))));
+      case "quote":
+        return h("blockquote", {}, h("p", {}, inlines(block.inlines)));
+      case "image":
+        return h("img", { src: asset(block.src), alt: block.alt, loading: "lazy" });
+    }
+  });
 }
 
 export function explanationCard(explanation: string | undefined): HTMLElement | null {

@@ -3,6 +3,7 @@ import realCatalogue from "../data/catalogue.json";
 import realExplanations from "../content/explanations.yaml";
 import realTerms from "../content/terms.yaml";
 import { buildAnnotations, splitByTerms } from "./annotations";
+import { parseMarkdown } from "./markdown";
 import type { Catalogue, Question } from "./types";
 
 const question: Question = {
@@ -86,6 +87,17 @@ describe("annotations", () => {
 
   it("accepts the committed content", () => {
     expect(() => buildAnnotations(realCatalogue as Catalogue, realTerms, realExplanations)).not.toThrow();
+  });
+
+  it("only shows images that the site has", () => {
+    const siteImages = new Set(Object.keys(import.meta.glob("/public/images/*")).map((path) => path.slice("/public/".length)));
+    // every text in the content files; term mappings parse as plain paragraphs
+    const texts = (value: unknown): string[] =>
+      typeof value === "string" ? [value] : typeof value === "object" && value ? Object.values(value).flatMap(texts) : [];
+    const images = [...texts(realTerms), ...texts(realExplanations)]
+      .flatMap((text) => parseMarkdown(text))
+      .flatMap((block) => (block.type === "image" ? [block.src] : []));
+    expect(images.filter((src) => !siteImages.has(src))).toEqual([]);
   });
 });
 

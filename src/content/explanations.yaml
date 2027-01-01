@@ -9,7 +9,42 @@
     # text exactly as it appears in the question (case-sensitive): term in terms.yaml
     Rechtsstaat: Rechtsstaat
 
+"6":
+  terms:
+    Verfassung: Verfassung
+    Grundgesetz: Grundgesetz
+
+"7":
+  terms:
+    Verfassung: Verfassung
+
+"8":
+  terms:
+    Grundgesetz: Grundgesetz
+    Würde: Würde
+    unantastbar: unantastbar
+
+"9":
+  terms:
+    Menschenwürde: Würde
+    Asyl: Asyl
+
+"10":
+  terms:
+    Grundgesetz: Grundgesetz
+    vereinbar: mit etwas vereinbar
+
+"11":
+  terms:
+    die Verfassung: Verfassung
+    Grundgesetz: Grundgesetz
+
 "12":
+  explanation: |
+    Die Pressefreiheit ist ein Grundrecht. Artikel 5 Absatz 1 des Grundgesetzes:
+
+    > … Die Pressefreiheit und die Freiheit der Berichterstattung durch Rundfunk und Film
+    > werden gewährleistet. …
   terms:
     Abgeordneten: Abgeordnete
 
@@ -17,17 +52,88 @@
   terms:
     Abgeordneten: Abgeordnete
 
+"15":
+  terms:
+    Grundgesetz: Grundgesetz
+    Zwangsarbeit: Zwangsarbeit
+
+"18":
+  explanation: |
+    Artikel 1 Absatz 1 des Grundgesetzes:
+
+    > Die Würde des Menschen ist unantastbar. Sie zu achten und zu schützen ist Verpflichtung
+    > aller staatlichen Gewalt.
+  terms:
+    Grundgesetzes: Grundgesetz
+    Unantastbarkeit: unantastbar
+    Menschenwürde: Würde
+
+"19":
+  terms:
+    Freizügigkeit: Freizügigkeit
+
 "20":
   terms:
     rechtsstaatlich: Rechtsstaat
+
+"22":
+  terms:
+    Fürstentum: Fürstentum
+
+"24":
+  explanation: |
+    Deutschland hat **16** Bundesländer:
+
+    - Baden-Württemberg
+    - Bayern
+    - Berlin
+    - Brandenburg
+    - Bremen
+    - Hamburg
+    - Hessen
+    - Mecklenburg-Vorpommern
+    - Niedersachsen
+    - Nordrhein-Westfalen
+    - Rheinland-Pfalz
+    - Saarland
+    - Sachsen
+    - Sachsen-Anhalt
+    - Schleswig-Holstein
+    - Thüringen
+
+"26":
+  terms:
+    Bundesstaat: Bundesstaat
+
+"27":
+  terms:
+    Bundesstaat: Bundesstaat
 
 "28":
   terms:
     Abgeordneten: Abgeordnete
 
+"29":
+  explanation: |
+    Das Wappentier ist der **Adler** (der Bundesadler):
+
+    ![Das Bundeswappen: ein schwarzer Adler auf gelbem Grund](images/21-a.webp)
+
+"32":
+  terms:
+    staatliche Gewalt: staatliche Gewalt
+
 "34":
   terms:
     Rechtsstaat: Rechtsstaat
+
+"38":
+  terms:
+    Bundesstaat: Bundesstaat
+
+"43":
+  terms:
+    Verfassung: Verfassung
 
 "44":
   terms:
@@ -41,10 +147,31 @@
   terms:
     Rechtsstaat: Rechtsstaat
 
+"52":
+  terms:
+    Staatsgewalt: staatliche Gewalt
+
+"54":
+  terms:
+    staatliche Gewalt: staatliche Gewalt
+
 "57":
   terms:
     Abgeordnete: Abgeordnete
     Abgeordneter: Abgeordnete
+
+"61":
+  terms:
+    Verfassung: Verfassung
+    Staatsgewalt: staatliche Gewalt
+
+"68":
+  terms:
+    Grundgesetz: Grundgesetz
+
+"80":
+  terms:
+    Grundgesetzes: Grundgesetz
 
 "85":
   terms:
@@ -71,6 +198,35 @@
   terms:
     Schöffin/ein Schöffe: Schöffe/Schöffin
 
+"145":
+  terms:
+    Staatsgewalt: staatliche Gewalt
+
+"157":
+  terms:
+    Fürstentum: Fürstentum
+
+"170":
+  terms:
+    Menschenwürde: Würde
+
+"212":
+  terms:
+    Bundesstaat: Bundesstaat
+
+"220":
+  terms:
+    Grundgesetzes: Grundgesetz
+
 "232":
   terms:
     Abgeordneten: Abgeordnete
+    Verfassung: Verfassung
+
+"281":
+  terms:
+    Freizügigkeit: Freizügigkeit
+
+"288":
+  terms:
+    Grundgesetz: Grundgesetz
