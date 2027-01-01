@@ -329,6 +329,11 @@ figcaption {
 
 /* --- terms and explanations --- */
 
+/* "kein", "verbieten", "nicht": the word that turns the question around */
+.negation {
+  color: var(--wrong);
+}
+
 /* translucent, so the tint also works on the chosen/correct/wrong option backgrounds */
 .term {
   background: var(--term);

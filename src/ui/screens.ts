@@ -472,6 +472,7 @@ export function examScreen(ctx: Context, position: number): Screen {
           question: study.question(number),
           chosen,
           reveal: false,
+          highlightNegation: false,
           onChoose: (letter: Letter) => {
             if (!study.answerMockExam(number, letter)) return finishIfOver();
             renderBody();

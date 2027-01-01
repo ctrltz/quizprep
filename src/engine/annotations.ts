@@ -112,3 +112,33 @@ export function splitByTerms(text: string, terms: TermInQuestion[]): Segment[] {
   if (plain || segments.length === 0) segments.push(plain);
   return segments;
 }
+
+/** A piece of a prompt: plain text, or a word that negates the question. */
+export type NegationSegment = string | { negation: string };
+
+// every form of "kein" and "verbieten", and "nicht"
+const NEGATION = /(?<![\p{L}\p{N}])(kein(?:e[mnrs]?)?|verbiet(?:e|est|et|en)|verboten|nicht)(?![\p{L}\p{N}])/giu;
+
+/**
+ * Splits a prompt into plain parts and the words that negate it, so those can stand out. Only the
+ * sentences that ask (ending in "?" or "…") count: a "nicht" in the story before the question
+ * ("… doch er funktioniert nicht.") doesn't turn the question around.
+ */
+export function splitByNegation(text: string): NegationSegment[] {
+  const segments: NegationSegment[] = [];
+  const push = (part: NegationSegment) => {
+    if (part === "") return;
+    const last = segments.length - 1;
+    if (typeof part === "string" && typeof segments[last] === "string") segments[last] += part;
+    else segments.push(part);
+  };
+  // sentences with the whitespace after them kept as separate parts
+  for (const sentence of text.split(/(?<=[.?!…])(\s+)/)) {
+    if (!/[?…]$/.test(sentence)) {
+      push(sentence);
+      continue;
+    }
+    sentence.split(NEGATION).forEach((part, i) => push(i % 2 === 1 ? { negation: part } : part));
+  }
+  return segments;
+}
