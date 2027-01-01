@@ -604,7 +604,7 @@ function displaySettings({ display, saveDisplay }: Context): HTMLElement {
         h("span", {}, h("span", {}, label), h("span", { class: "muted small" }, hint)),
       ),
     ),
-    h("p", { class: "muted small" }, "Gilt beim Üben und in der Auswertung. In der Prüfung wird nichts davon gezeigt."),
+    h("p", { class: "muted small" }, "Gilt überall außer während einer Prüfung: Dort wird nichts davon gezeigt."),
   );
 }
 
