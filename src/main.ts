@@ -14,7 +14,9 @@ import {
   browseScreen,
   examResultScreen,
   examScreen,
+  governmentNoteScreen,
   notFound,
+  notesScreen,
   practiceScreen,
   settingsScreen,
   singleQuestionScreen,
@@ -63,6 +65,9 @@ function route(hash: string): Screen {
     case "pruefung":
       if (parts[1] === "ergebnis") return examResultScreen(ctx, Number(parts[2]));
       return examScreen(ctx, Number(parts[1] ?? 1));
+    case "notizen":
+      if (parts[1] === "regierung") return governmentNoteScreen();
+      return parts[1] ? notFound() : notesScreen();
     case "statistik":
       return statsScreen(ctx);
     case "einstellungen":
