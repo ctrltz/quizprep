@@ -102,6 +102,12 @@ describe("parseMarkdown", () => {
         inlines: [{ type: "text", text: "Erste Zeile" }, { type: "break" }, { type: "text", text: "zweite Zeile" }],
       },
     ]);
+    expect(parseMarkdown("Erste\nzweite\\\ndritte")).toEqual([
+      {
+        type: "paragraph",
+        inlines: [{ type: "text", text: "Erste zweite" }, { type: "break" }, { type: "text", text: "dritte" }],
+      },
+    ]);
   });
 
   it("parses an image block that points at a site image", () => {

@@ -27,11 +27,11 @@ function joinLines(lines: string[]): Inline[] {
   const result: Inline[] = [];
   let text = "";
   for (const line of lines) {
-    if (line.endsWith("\\")) {
-      result.push(...parseInline(text + line.slice(0, -1).trimEnd()), { type: "break" });
+    const hardBreak = line.endsWith("\\");
+    text += (text ? " " : "") + (hardBreak ? line.slice(0, -1).trimEnd() : line);
+    if (hardBreak) {
+      result.push(...parseInline(text), { type: "break" });
       text = "";
-    } else {
-      text += (text ? " " : "") + line;
     }
   }
   return [...result, ...parseInline(text)];
