@@ -83,6 +83,27 @@ describe("parseMarkdown", () => {
     ]);
   });
 
+  it("breaks the line after a trailing backslash, in paragraphs and quotes", () => {
+    expect(parseMarkdown("Einigkeit und Recht\\\nund **Freiheit**\nfür alle")).toEqual([
+      {
+        type: "paragraph",
+        inlines: [
+          { type: "text", text: "Einigkeit und Recht" },
+          { type: "break" },
+          { type: "text", text: "und " },
+          { type: "strong", text: "Freiheit" },
+          { type: "text", text: " für alle" },
+        ],
+      },
+    ]);
+    expect(parseMarkdown("> Erste Zeile\\\n> zweite Zeile")).toEqual([
+      {
+        type: "quote",
+        inlines: [{ type: "text", text: "Erste Zeile" }, { type: "break" }, { type: "text", text: "zweite Zeile" }],
+      },
+    ]);
+  });
+
   it("parses an image block that points at a site image", () => {
     expect(parseMarkdown("![Bundeswappen](images/21-a.webp)")).toEqual([
       { type: "image", alt: "Bundeswappen", src: "images/21-a.webp" },
