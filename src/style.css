@@ -529,12 +529,23 @@ label.toggle > span {
   gap: 2px;
 }
 
+/* appearance: none, because Safari ignores padding, border and radius on a native select;
+   the two gradients draw the chevron in --muted so it follows dark mode */
 select {
+  appearance: none;
   font: inherit;
-  padding: 10px;
+  padding: 10px 36px 10px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--surface);
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    right 18px center,
+    right 13px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
   color: var(--text);
 }
 
