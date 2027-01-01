@@ -662,7 +662,7 @@ export function settingsScreen(ctx: Context): Screen {
       h(
         "section",
         { class: "card stack" },
-        h("label", {}, h("span", {}, "Bundesland"), stateSelect),
+        h("label", {}, h("h2", {}, "Bundesland"), stateSelect),
       ),
       displaySettings(ctx),
       h(
