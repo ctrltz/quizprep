@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import realCatalogue from "../data/catalogue.json";
 import realExplanations from "../content/explanations.yaml";
 import realTerms from "../content/terms.yaml";
-import { buildAnnotations, splitByTerms } from "./annotations";
+import { buildAnnotations, splitByNegation, splitByTerms } from "./annotations";
 import { parseMarkdown } from "./markdown";
 import type { Catalogue, Question } from "./types";
 
@@ -135,6 +135,33 @@ describe("splitByTerms", () => {
       { text: "Rechtsstaat", term: rechtsstaat },
       " hat ",
       { text: "Gesetze", term: gesetze },
+    ]);
+  });
+});
+
+describe("splitByNegation", () => {
+  it("marks every form of kein and verbieten, and nicht", () => {
+    expect(splitByNegation("Was ist keine staatliche Gewalt?")).toEqual(["Was ist ", { negation: "keine" }, " staatliche Gewalt?"]);
+    expect(splitByNegation("Was verbietet das Grundgesetz?")).toEqual(["Was ", { negation: "verbietet" }, " das Grundgesetz?"]);
+    expect(splitByNegation("Die deutschen Gesetze verbieten …")).toEqual(["Die deutschen Gesetze ", { negation: "verbieten" }, " …"]);
+    expect(splitByNegation("Wann kann eine Partei verboten werden?")).toEqual(["Wann kann eine Partei ", { negation: "verboten" }, " werden?"]);
+    expect(splitByNegation("Was steht nicht im Grundgesetz?")).toEqual(["Was steht ", { negation: "nicht" }, " im Grundgesetz?"]);
+    expect(splitByNegation("Kein Land?")).toEqual([{ negation: "Kein" }, " Land?"]);
+  });
+
+  it("leaves words that merely contain them alone", () => {
+    expect(splitByNegation("Was ist ein kleines Bundesland?")).toEqual(["Was ist ein kleines Bundesland?"]);
+    expect(splitByNegation("Keinesfalls Verbieter, nichts?")).toEqual(["Keinesfalls Verbieter, nichts?"]);
+  });
+
+  it("only marks the sentences that ask", () => {
+    expect(splitByNegation("Er funktioniert nicht. Der Fernseher ist kaputt. Was können Sie machen?")).toEqual([
+      "Er funktioniert nicht. Der Fernseher ist kaputt. Was können Sie machen?",
+    ]);
+    expect(splitByNegation("Eine Frau verliert ihre Arbeit. Was darf nicht der Grund sein?")).toEqual([
+      "Eine Frau verliert ihre Arbeit. Was darf ",
+      { negation: "nicht" },
+      " der Grund sein?",
     ]);
   });
 });

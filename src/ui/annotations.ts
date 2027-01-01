@@ -1,4 +1,4 @@
-import { type Segment, type TermInQuestion, splitByTerms } from "../engine/annotations";
+import { type Segment, type TermInQuestion, splitByNegation, splitByTerms } from "../engine/annotations";
 import { type Inline, parseMarkdown } from "../engine/markdown";
 import { asset, h } from "./dom";
 
@@ -113,9 +113,17 @@ function termElement(text: string, term: TermInQuestion): HTMLElement {
   return el;
 }
 
-/** Question text with the question's terms marked; plain text when it has none. */
-export function withTerms(text: string, terms: TermInQuestion[]): (string | HTMLElement)[] {
-  return splitByTerms(text, terms).map((segment: Segment) =>
-    typeof segment === "string" ? segment : termElement(segment.text, segment.term),
+/**
+ * Question text with the question's terms marked; plain text when it has none.
+ * With `negation`, the words that turn the question around ("kein", "nicht", …) stand out in red.
+ */
+export function withTerms(text: string, terms: TermInQuestion[], { negation = false } = {}): (string | HTMLElement)[] {
+  const parts = negation ? splitByNegation(text) : [text];
+  return parts.flatMap((part) =>
+    typeof part !== "string"
+      ? [h("span", { class: "negation" }, part.negation)]
+      : splitByTerms(part, terms).map((segment: Segment) =>
+          typeof segment === "string" ? segment : termElement(segment.text, segment.term),
+        ),
   );
 }

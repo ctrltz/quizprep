@@ -33,10 +33,12 @@ interface OptionsConfig {
   onChoose?: (letter: Letter) => void;
   /** Terms to mark in the prompt and options (none during a mock exam). */
   terms?: TermInQuestion[];
+  /** Mark negating words ("kein", "verbieten", "nicht") in the prompt; off during a mock exam. */
+  highlightNegation?: boolean;
 }
 
 /** The prompt, its image and the four options. */
-export function questionBody({ question, chosen, reveal, onChoose, terms = [] }: OptionsConfig): HTMLElement {
+export function questionBody({ question, chosen, reveal, onChoose, terms = [], highlightNegation = true }: OptionsConfig): HTMLElement {
   const pictures = question.options.some((o) => o.image);
   const options = h(
     "div",
@@ -68,7 +70,7 @@ export function questionBody({ question, chosen, reveal, onChoose, terms = [] }:
   return h(
     "div",
     { class: "question-body" },
-    h("p", { class: "prompt" }, withTerms(question.prompt, terms)),
+    h("p", { class: "prompt" }, withTerms(question.prompt, terms, { negation: highlightNegation })),
     question.image
       ? h(
           "figure",
