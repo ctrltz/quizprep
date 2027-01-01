@@ -2,13 +2,15 @@
  * The small Markdown subset allowed in explanations and term definitions. Blocks are separated by
  * blank lines: a paragraph, a list (every line starts with "- "), a quote (every line starts with
  * ">") or an image on its own (`![alt](images/…)`, only the site's own images). Inside a block:
- * **bold**, *italics* and [links](https://…). Anything else is plain text.
+ * **bold**, *italics* and [links](https://…); wrapped lines are joined, except after a trailing "\",
+ * which breaks the line. Anything else is plain text.
  */
 export type Inline =
   | { type: "text"; text: string }
   | { type: "strong"; text: string }
   | { type: "em"; text: string }
-  | { type: "link"; text: string; href: string };
+  | { type: "link"; text: string; href: string }
+  | { type: "break" };
 
 export type Block =
   | { type: "paragraph"; inlines: Inline[] }
@@ -19,6 +21,21 @@ export type Block =
 // `(?<!!)`: image syntax is never a link, even where it isn't a valid image
 const INLINE = /\*\*(.+?)\*\*|\*(.+?)\*|(?<!!)\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g;
 const IMAGE = /^!\[([^\]]*)\]\((images\/[\w-]+(?:\.[\w-]+)*)\)$/;
+
+/** Joins a block's lines: with a space, or with a line break after a trailing backslash. */
+function joinLines(lines: string[]): Inline[] {
+  const result: Inline[] = [];
+  let text = "";
+  for (const line of lines) {
+    const hardBreak = line.endsWith("\\");
+    text += (text ? " " : "") + (hardBreak ? line.slice(0, -1).trimEnd() : line);
+    if (hardBreak) {
+      result.push(...parseInline(text), { type: "break" });
+      text = "";
+    }
+  }
+  return [...result, ...parseInline(text)];
+}
 
 function parseInline(text: string): Inline[] {
   const result: Inline[] = [];
@@ -45,13 +62,12 @@ function parseBlock(lines: string[]): Block {
     return { type: "list", items: lines.map((line) => parseInline(line.slice(2).trim())) };
   }
   if (lines.every((line) => line.startsWith(">"))) {
-    const text = lines.map((line) => line.slice(1).trim()).filter(Boolean).join(" ");
-    return { type: "quote", inlines: parseInline(text) };
+    return { type: "quote", inlines: joinLines(lines.map((line) => line.slice(1).trim()).filter(Boolean)) };
   }
   const text = lines.join(" ");
   const image = IMAGE.exec(text);
   if (image) return { type: "image", alt: image[1], src: image[2] };
-  return { type: "paragraph", inlines: parseInline(text) };
+  return { type: "paragraph", inlines: joinLines(lines) };
 }
 
 export function parseMarkdown(source: string): Block[] {

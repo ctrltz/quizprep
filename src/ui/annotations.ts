@@ -13,6 +13,8 @@ function inlines(content: Inline[]): (string | HTMLElement)[] {
         return h("em", {}, inline.text);
       case "link":
         return h("a", { href: inline.href, target: "_blank", rel: "noopener noreferrer" }, inline.text);
+      case "break":
+        return h("br", {});
     }
   });
 }
