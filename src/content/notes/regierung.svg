@@ -50,7 +50,7 @@
   <!-- Band 1: Bund -->
   <line x1="150" y1="124" x2="988" y2="124" class="rule"/>
   <text x="164" y="146" class="band">1 · BUND</text>
-  <text x="256" y="146" class="bandsub">ganz Deutschland</text>
+  <text x="231" y="146" class="bandsub">ganz Deutschland</text>
 
   <rect x="162" y="158" width="226" height="126" rx="8" class="box s-leg"/>
   <text x="176" y="184" class="t">Bundestag</text>
@@ -124,7 +124,7 @@
   <!-- Band 2: Land -->
   <line x1="150" y1="556" x2="988" y2="556" class="rule"/>
   <text x="164" y="578" class="band">2 · LAND</text>
-  <text x="252" y="578" class="bandsub">16 Bundesländer</text>
+  <text x="232" y="578" class="bandsub">16 Bundesländer</text>
 
   <rect x="162" y="590" width="226" height="92" rx="8" class="box s-leg"/>
   <text x="176" y="616" class="t">Landtag</text>
@@ -150,7 +150,7 @@
   <!-- Band 3: Gemeinde -->
   <line x1="150" y1="704" x2="988" y2="704" class="rule"/>
   <text x="164" y="726" class="band">3 · GEMEINDE</text>
-  <text x="290" y="726" class="bandsub">Städte und Gemeinden, die unterste politische Stufe</text>
+  <text x="270" y="726" class="bandsub">Städte und Gemeinden, die unterste politische Stufe</text>
 
   <rect x="162" y="738" width="226" height="92" rx="8" class="box s-leg"/>
   <text x="176" y="764" class="t">Gemeinderat</text>
