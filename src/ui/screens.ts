@@ -7,6 +7,7 @@ import { fill, h, link } from "./dom";
 import { explanationCard } from "./annotations";
 import { answerableQuestion, questionBody, questionLabel, starButton } from "./question";
 import regierungDiagram from "../content/notes/regierung.svg?raw";
+import bundeslaenderMap from "../content/notes/bundeslaender.svg?raw";
 
 export interface Screen {
   title: string;
@@ -107,7 +108,12 @@ const STATS_HREF = "#/statistik";
 export function notesScreen(): Screen {
   return {
     title: "Notizen",
-    content: h("nav", { class: "menu" }, link("#/notizen/regierung", "Regierung")),
+    content: h(
+      "nav",
+      { class: "menu" },
+      link("#/notizen/regierung", "Regierung"),
+      link("#/notizen/bundeslaender", "Bundesländer"),
+    ),
   };
 }
 
@@ -125,6 +131,67 @@ export function governmentNoteScreen(): Screen {
         "Von links nach rechts die drei Staatsgewalten, von oben nach unten die drei Ebenen: Bund, Länder und Gemeinden.",
       ),
       diagram,
+    ),
+  };
+}
+
+const ZONES: [string, string, string][] = [
+  ["z-us", "amerikanisch", "Bayern, Hessen, Bremen, Norden von Baden-Württemberg"],
+  ["z-uk", "britisch", "Schleswig-Holstein, Hamburg, Niedersachsen, Nordrhein-Westfalen"],
+  ["z-fr", "französisch", "Rheinland-Pfalz, Saarland, Süden von Baden-Württemberg"],
+  ["z-su", "sowjetisch", "Mecklenburg-Vorpommern, Brandenburg, Sachsen-Anhalt, Thüringen, Sachsen"],
+];
+
+export function statesNoteScreen(): Screen {
+  const map = h(
+    "figure",
+    { class: "note-map" },
+    h(
+      "figcaption",
+      { class: "muted small stack" },
+      h(
+        "div",
+        { class: "zones-info stack" },
+        h(
+          "ul",
+          { class: "zone-legend" },
+          ZONES.map(([zone, label, states]) =>
+            h("li", {}, h("span", { class: `swatch ${zone}` }), h("span", {}, h("strong", {}, label), ": " + states)),
+          ),
+        ),
+        h(
+          "p",
+          {},
+          "Die Grenze in Baden-Württemberg ist ungefähr. " +
+            "Berlin wurde von allen vier Mächten gemeinsam verwaltet und in vier Sektoren geteilt; der Ostsektor war sowjetisch. " +
+            "Aus den drei westlichen Zonen entstand 1949 die Bundesrepublik, aus der sowjetischen die DDR.",
+        ),
+      ),
+      h("p", {}, "© EuroGeographics bezüglich der Verwaltungsgrenzen"),
+    ),
+  );
+  map.insertAdjacentHTML("afterbegin", bundeslaenderMap); // a bundled file from src/content, not user input
+  return {
+    title: "Bundesländer",
+    content: h(
+      "div",
+      { class: "stack" },
+      h("p", { class: "muted small" }, "Deutschland hat 16 Bundesländer. Drei davon sind Stadtstaaten: Berlin, Hamburg und Bremen."),
+      h(
+        "label",
+        { class: "toggle" },
+        h("input", {
+          type: "checkbox",
+          onchange: (event: Event) => map.classList.toggle("zones", (event.target as HTMLInputElement).checked),
+        }),
+        h(
+          "span",
+          {},
+          h("span", {}, "Besatzungszonen zeigen"),
+          h("span", { class: "muted small" }, "Welche Macht die Länder nach dem Zweiten Weltkrieg (1945–1949) besetzt hatte."),
+        ),
+      ),
+      map,
     ),
   };
 }

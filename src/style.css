@@ -839,3 +839,65 @@ select {
 .note-diagram .rule { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 4; }
 .note-diagram .arrow { fill: none; stroke: var(--text); stroke-width: 1.6; }
 .note-diagram .arrowhead { fill: var(--text); }
+
+/* The map is narrower than the diagram, so it fits the text column. */
+.note-map {
+  --land: #eef0f3;
+  --land-edge: #7b828e;
+  --z-us: #cfe0f7;
+  --z-uk: #d5ecd2;
+  --z-fr: #e6dcf5;
+  --z-su: #f6d5d2;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px;
+  margin: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .note-map {
+    --land: #22262d;
+    --land-edge: #7b828e;
+    --z-us: #1f3350;
+    --z-uk: #1f3a22;
+    --z-fr: #33274a;
+    --z-su: #4a2220;
+  }
+}
+
+.note-map svg {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.note-map .land { fill: var(--land); stroke: var(--land-edge); stroke-width: 0.8; stroke-linejoin: round; }
+.note-map .zone-only { display: none; }
+.note-map.zones .zone-only { display: inline; }
+.note-map.zones .land.z-us, .note-map pattern .z-us, .swatch.z-us { fill: var(--z-us); background: var(--z-us); }
+.note-map.zones .land.z-uk, .note-map pattern .z-uk, .swatch.z-uk { fill: var(--z-uk); background: var(--z-uk); }
+.note-map.zones .land.z-fr, .note-map pattern .z-fr, .swatch.z-fr { fill: var(--z-fr); background: var(--z-fr); }
+.note-map.zones .land.z-su, .note-map pattern .z-su, .swatch.z-su { fill: var(--z-su); background: var(--z-su); }
+.note-map.zones .land.z-berlin { fill: url(#berlin-sectors); }
+.note-map .zone-line { fill: none; stroke: var(--land-edge); stroke-width: 0.8; stroke-dasharray: 3 3; }
+.note-map text {
+  fill: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.note-map .dot { fill: var(--text); }
+.note-map .leader { stroke: var(--text); stroke-width: 0.8; }
+
+.note-map figcaption { margin-top: 8px; }
+.note-map figcaption p { margin: 0; }
+.note-map:not(.zones) .zones-info { display: none; }
+.zone-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.zone-legend li { display: flex; align-items: baseline; gap: 8px; }
+.zone-legend .swatch { flex: none; }
