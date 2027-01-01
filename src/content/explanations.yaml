@@ -33,6 +33,8 @@
   terms:
     Grundgesetz: Grundgesetz
     vereinbar: mit etwas vereinbar
+    Prügelstrafe: Prügelstrafe
+    Folter: Folter
 
 "11":
   terms:
@@ -75,31 +77,40 @@
 "20":
   terms:
     rechtsstaatlich: Rechtsstaat
+    errichten: errichten
+
+"21":
+  terms:
+    Wappen: Wappen
 
 "22":
   terms:
     Fürstentum: Fürstentum
 
+"23":
+  terms:
+    Erwerbstätigen: Erwerbstätigkeit
+
 "24":
   explanation: |
     Deutschland hat **16** Bundesländer:
 
-    - Baden-Württemberg
-    - Bayern
-    - Berlin
-    - Brandenburg
-    - Bremen
-    - Hamburg
-    - Hessen
-    - Mecklenburg-Vorpommern
-    - Niedersachsen
-    - Nordrhein-Westfalen
-    - Rheinland-Pfalz
-    - Saarland
-    - Sachsen
-    - Sachsen-Anhalt
-    - Schleswig-Holstein
-    - Thüringen
+    - BW – Baden-Württemberg
+    - BY – Bayern
+    - BE – Berlin
+    - BB – Brandenburg
+    - HB – Bremen
+    - HH – Hamburg
+    - HE – Hessen
+    - MV – Mecklenburg-Vorpommern
+    - NI – Niedersachsen
+    - NW – Nordrhein-Westfalen
+    - RP – Rheinland-Pfalz
+    - SL – Saarland
+    - SN – Sachsen
+    - ST – Sachsen-Anhalt
+    - SH – Schleswig-Holstein
+    - TH – Thüringen
 
 "26":
   terms:
@@ -118,6 +129,8 @@
     Das Wappentier ist der **Adler** (der Bundesadler):
 
     ![Das Bundeswappen: ein schwarzer Adler auf gelbem Grund](images/21-a.webp)
+  terms:
+    Wappentier: Wappen
 
 "32":
   terms:
@@ -205,10 +218,15 @@
 "157":
   terms:
     Fürstentum: Fürstentum
+    errichteten: errichten
 
 "170":
   terms:
     Menschenwürde: Würde
+
+"209":
+  terms:
+    Wappen: Wappen
 
 "212":
   terms:
@@ -230,3 +248,67 @@
 "288":
   terms:
     Grundgesetz: Grundgesetz
+
+"BW-1":
+  terms:
+    Wappen: Wappen
+
+"BY-1":
+  terms:
+    Wappen: Wappen
+
+"BE-1":
+  terms:
+    Wappen: Wappen
+
+"BB-1":
+  terms:
+    Wappen: Wappen
+
+"HB-1":
+  terms:
+    Wappen: Wappen
+
+"HH-1":
+  terms:
+    Wappen: Wappen
+
+"HE-1":
+  terms:
+    Wappen: Wappen
+
+"MV-1":
+  terms:
+    Wappen: Wappen
+
+"NI-1":
+  terms:
+    Wappen: Wappen
+
+"NW-1":
+  terms:
+    Wappen: Wappen
+
+"RP-1":
+  terms:
+    Wappen: Wappen
+
+"SL-1":
+  terms:
+    Wappen: Wappen
+
+"SN-1":
+  terms:
+    Wappen: Wappen
+
+"ST-1":
+  terms:
+    Wappen: Wappen
+
+"SH-1":
+  terms:
+    Wappen: Wappen
+
+"TH-1":
+  terms:
+    Wappen: Wappen
